@@ -15,97 +15,89 @@ button{background:var(--ac);color:#fff;border:0;padding:12px 18px;margin:5px;bor
 const cv=document.getElementById('c'),x=cv.getContext('2d'),W=360,H=640,ov=document.getElementById('ov'),L=16000;
 const rr=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),hy=Math.hypot;
 let st=0,pz=true,T=0,P=null,Z=[],B=[],I=[],R=[],msg='',mt=0,S={},flag={kills:0},ax=0,ay=0,atk=false,mp=null,org=null,keys={};
-const WD={cross:{n:'十字弓',e:'🏹',cd:.55,d:30,sp:480,a:1e9,pc:1},katana:{n:'武士刀',e:'🗡️',cd:.38,d:28,r:62,a:1e9},wrench:{n:'電擊管鉗',e:'🔧',cd:.7,d:26,r:34,a:1e9},pistol:{n:'手槍',e:'🔫',cd:.3,d:20,sp:420,a:20},axe:{n:'斧頭',e:'🪓',cd:.5,d:30,r:44,a:30},saw:{n:'電鋸',e:'🪚',cd:.12,d:10,r:48,a:80},stun:{n:'電擊棒',e:'⚡',cd:.4,d:22,r:40,a:25},shot:{n:'散彈槍',e:'🔫',cd:.8,d:14,sp:380,a:8,pel:5},hmg:{n:'重機槍',e:'💥',cd:.07,d:12,sp:520,a:120},gren:{n:'手雷',e:'💣',cd:.9,d:60,sp:200,a:4,ao:70}};
-const CH={ye:{n:'阿野',t:'獵人 · 搭檔黑豆',e:'🧔🏽',c:'#7aa63f',hp:120,sm:1.2,w:'cross',dif:1,at:70,q:'山裡沒有人比我更懂怎麼活下去。',wp:'獵用十字弓（遠距、穿透）',ps:'夥伴「黑豆」：自動咬住殭屍，使其減速並持續受傷',d:'獨居山區多年的獵戶，與一隻台灣土狗黑豆相依為命。弓箭無聲，黑豆替他守住前方。',bg:'34 歲，前水電工。哥哥阿猛爆發前下山找工作後失聯，他想去名單裡找哥哥的名字。',egg:'【彩蛋】一個穿著哥哥外套的殭屍走來，脖子上掛著你們小時候做的獸牙項鍊。黑豆認得他，沒有咬。',eb:'🦷',kn:'對不起……哥。'},kai:{n:'阿凱',t:'劍道教練 · 一家之主',e:'🥷',c:'#d4553a',hp:150,sm:1.1,w:'katana',dif:2,at:80,q:'我答應過小雅，會帶她和小米回家。',wp:'日本武士刀（半月形範圍斬、擊退）',ps:'家人的信念：血量低於 30% 時攻速 +15%',d:'前劍道教練，沉穩可靠，揮刀乾淨俐落，是最均衡、最好上手的角色。',bg:'36 歲，台中劍道館教練。妻子小雅帶著 7 歲的女兒小米去逛大潤，電話斷線前說：「我們躲進後面的倉庫。」',egg:'【彩蛋】一個穿紅外套的殭屍搖搖晃晃走來。她脖子上的銀項鍊，是小雅的。',eb:'💍',kn:'對不起……小雅。'},bo:{n:'博仔',t:'電機研究生 · 廣播的秘密',e:'🤓',c:'#4a9bd4',hp:80,sm:.85,w:'wrench',dif:3,at:40,q:'別小看我，我知道這場災難的真相。',wp:'自製電擊管鉗（極短距、前搖長）',ps:'工程師：撿到的特殊武器傷害 +25%',d:'頂著鯔魚頭、背大背包的宅男工程師，打不過殭屍，但特殊武器在他手上威力驚人。',bg:'26 歲。教授臨走前交給他一個背包。大潤的廣播，其實是他用改裝收音機發出的。',egg:'【彩蛋】一個穿白袍的殭屍蹣跚走來——是你的指導教授。口袋露出一張寫著發射器密碼的紙條。',eb:'📄',kn:'你拿到了紙條……'}};const Zt={w:{e:'🧟',hp:40,sp:34,r:11,dmg:8,sz:26},f:{e:'🧟‍♀️',hp:30,sp:55,r:10,dmg:7,sz:24},k:{e:'🧒',hp:20,sp:70,r:8,dmg:5,sz:18},o:{e:'🧓',hp:75,sp:22,r:13,dmg:12,sz:30},wolf:{e:'🐺',hp:25,sp:95,r:9,dmg:6,sz:20},biker:{e:'🏍️',hp:300,sp:40,r:26,dmg:20,sz:58,boss:1},guard:{e:'🧟',bd:'💂',hp:60,sp:40,r:11,dmg:9,sz:26,drop:['stun','pistol']},soldier:{e:'🧟',bd:'🪖',hp:80,sp:38,r:12,dmg:11,sz:28,drop:['hmg','gren']},police:{e:'🧟',bd:'👮',hp:60,sp:42,r:11,dmg:9,sz:26,drop:['pistol','shot']}};
+const BH2=new Image();BH2.src='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCAA4ADgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDzGtmy8OXtxAk8qeUkoBiViAzg/wAWD0X3rW+HXh2PV9S+130e+ytmGUI4kf0PsOp/Csj4i6pdweL9VtvPcJHKEAHA2qBgfTmnbQa3LMGk29lDLczMLySMlfIjOEPVclvQenetjTI7CSzW4mtowdy7w7E5PTAA9BXndtrLwJcx4JE8YQknpg5B+vSr9n4mmgWMRgIIyrhR03A8ms7MtNHZavo1s9st9DbBopMlQhC/L7981y1xp8iF2hR2RQSQR8wHr9K39P8AFwktfIWJFEcrbgBhWQ9iPr/KlsL1ZypRUjkDArDjAAP9319aLtDaTOSorqfGPhe50m3tdUKKLe8JDKibRFJ1xjsCOR9DRVmT0PX/AAbo0ek+GrG2KDzFhWSRvWRuT/PH4V4n8W4ZJvH97thZWkSLaoGS3yjmvXfDXjKO6tktr8iOXospGFfjjPpXDeLZZr3xPp2pTRRJM0DxOEGDlc4z74PWonPlNqdNy2POI9AuXSRhE+7IWOPHJP8AgK17fwXOYVDy7Sfv4HT6V1k1skKLM4lDFS22PrgVPp0yugZJZiCMlJuo/wAKy9o7G8aMFKxHoPhC2Fu8aLuJOBu5P1NR+IfCEen6fFdW7zC6jkVSG6AE4/wrRubt7QCSO4uFH/PO36vzjmtxJY9S8OyqRMBGw3md+RtYE/NjoazcpLW5vyQfu21NrxlpgvfCt3p7BWYQ7kPo6DIP5jH40VcNz9u06K5liMJmQvsz/CT/AIUV2xs1c8yacZNM8b0i4M8MEfUPgE+hFXtcMi2UskchW8iXMRxkSYzxj1xmuX0i7WCUxynEbdCegP8AhW559zeyIQdxRhnYudoz+lZSjc0pza2KNn4wuZLcRytbwuBjzGiJDD39DWZqmvT7GjgvzLK/BaJdioO+PU1R1SylsL2aCdQDuJUjoynoRVTaMcCmox6DlOWzZ1vhbVvNlS3vtXezKk7ZZFLhgecHGTnP6V1nhvVrjWtWTw9baol1a4825mjg8tViXqq55JJIya8fLuJNyEg5yCD0r2j4OeGbrTbafW9QBQ38WyCIjnYDks3pnHA9KfJFsXtJJbnXeMdQTS/Dl9eHAZIDFCv+03yqB+f6UV5p8TPFKa1eR6dYOGsbRiS6nIlk6ZHsBwPxNFWZs4mt7S/Es9rYrp10gltFkVwVADrjtnuPrRRSEnZ3NXVodM8R2Ci0u4Vu4xmPzDtPupB7VxN1peoWjbZ7OdAD97YSPzHFFFYL3Hyo6mlUSk9zW8PafY2lzFPrcixxA5KkbmPp8g5/PFXtX8UXNwstrpsk1tZSDayByPMHuM8A+lFFax11MJ6aHPUUUVRB/9k=';const BH=new Image();BH.src='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCAA4ADgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDzGmucDCld/ZSagvZjFHhD87dKq29jd3J3bSwbnJpN2KSbEnllBG+Yc9QOgqHe3OWzir8uiXaov7nJ9quWnhaaVQzyAZ/hxyKnmRahLsZUFwwbhjg9utXoZt+A+A3tWh/wjM0Db1fIH51raLoltdsA7HzY2AcbDuINHMNw7nP0V0njDw8NJaG7tcm0nJUj+447fQjkfjRVRkpK6MmmnZnOWmntd6qVkHyxHDCurgt40O2NVUVHZwK17rD2pUsLplVm6YJ4pDYeUnmtdXTsvUooC/mawk7s7aUbRukXRDIwwBx24p2IrYZncKfc4p1pdEptTe+B3HNU5U824Be2Vz6zKxA/AUlfsatJLRmzpX2bUJTHDPGXAztzmqGtR3GkXzXMOUOMErxz2NXNKEkF2jCK2Xn7wUqB9c1d8YxedpDBHSSV5FVFQ5OTQ3Zk8t4u5FBK3iPwfdwuZDMBn7oO51G4fyoqbwxaW2nabgyTSGQEyEAKEOMHjvjNFY+35JOxyTg07S3MHS9k1v8AaolH79VMy/7Y4J/Sr7xRlA8igkDha5bw5qS2kxgnOIZTwxPCN6/Q11LtI3KLGP8Ae5rpaszqpS54j7VHOWB2g/wjipRBhtwZj9TTbbzWyV2jA4OKc63Oc/atgHUBRVxkthygyeKLc4BHFSarYq1g6Qp+/kfCkEkg8YwO1VVdxkedIx/vCta2LTW32vyvN8tip3EAE7evPpUT10CL5FzMzdXJ07QJbllKFYiNj5+aVjjP+fSiuU8X+IDq8sdvCXFvD1DkEs447dcUUqNKyvJas4qs3OTZzlbOk69JZqILlTLAOh/iX6eooorZpPcmM3F3R1NjqljcL/o9ym4jlGO0/rVmd9q5dkVfrnNFFc81Zno0pucbsy7rWLeIt5lwBnspyfyFY+qeKLq6sDp1qPJtCcsf439s9h7UUVpCC3OWtVlfl6GBRRRWpzH/2Q==';const WD={cross:{n:'十字弓',e:'🏹',cd:.55,d:30,sp:480,a:1e9,pc:1},katana:{n:'武士刀',e:'🗡️',cd:.38,d:28,r:62,a:1e9},wrench:{n:'電擊管鉗',e:'🔧',cd:.7,d:26,r:34,a:1e9},pistol:{n:'手槍',e:'🔫',cd:.3,d:20,sp:420,a:20},axe:{n:'斧頭',e:'🪓',cd:.5,d:30,r:44,a:30},saw:{n:'電鋸',e:'🪚',cd:.12,d:10,r:48,a:80},stun:{n:'電擊棒',e:'⚡',cd:.4,d:22,r:40,a:25},shot:{n:'散彈槍',e:'🔫',cd:.8,d:14,sp:380,a:8,pel:5},hmg:{n:'重機槍',e:'💥',cd:.07,d:12,sp:520,a:120},gren:{n:'手雷',e:'💣',cd:.9,d:60,sp:200,a:4,ao:70}};
+const CH={ye:{n:'阿野',t:'獵人 · 搭檔黑豆',e:'🧔🏽',c:'#7aa63f',hp:120,sm:1.2,w:'cross',dif:1,at:70,q:'山裡沒有人比我更懂怎麼活下去。',wp:'獵用十字弓（遠距、穿透）',ps:'夥伴「黑豆」：自動咬住殭屍，使其減速並持續受傷',d:'獨居山區多年的獵戶，與一隻台灣土狗黑豆相依為命。弓箭無聲，黑豆替他守住前方。',bg:'34 歲，前水電工。哥哥阿猛爆發前下山找工作後失聯，他想去名單裡找哥哥的名字。',egg:'【彩蛋】一個穿著哥哥外套的殭屍走來，脖子上掛著你們小時候做的獸牙項鍊。黑豆認得他，沒有咬。',eb:'🦷',kn:'對不起……哥。'},kai:{n:'阿凱',t:'劍道教練 · 一家之主',e:'🥷',c:'#d4553a',hp:150,sm:1.1,w:'katana',dif:2,at:80,q:'我答應過小雅，會帶她和小米回家。',wp:'日本武士刀（半月形範圍斬、擊退）',ps:'家人的信念：血量低於 30% 時攻速 +15%',d:'前劍道教練，沉穩可靠，揮刀乾淨俐落，是最均衡、最好上手的角色。',bg:'36 歲，台中劍道館教練。妻子小雅帶著 7 歲的女兒小米去逛大潤，電話斷線前說：「我們躲進後面的倉庫。」',egg:'【彩蛋】一個穿紅外套的殭屍搖搖晃晃走來。她脖子上的銀項鍊，是小雅的。',eb:'💍',kn:'對不起……小雅。'},bo:{n:'博仔',t:'電機研究生 · 廣播的秘密',e:'🤓',c:'#4a9bd4',hp:80,sm:.85,w:'wrench',dif:3,at:40,q:'別小看我，我知道這場災難的真相。',wp:'自製電擊管鉗（極短距、前搖長）',ps:'工程師：撿到的特殊武器傷害 +25%',d:'頂著鯔魚頭、背大背包的宅男工程師，打不過殭屍，但特殊武器在他手上威力驚人。',bg:'26 歲。教授臨走前交給他一個背包。大潤的廣播，其實是他用改裝收音機發出的。',egg:'【彩蛋】一個穿白袍的殭屍蹣跚走來——是你的指導教授。口袋露出一張寫著發射器密碼的紙條。',eb:'📄',kn:'你拿到了紙條……'}};
+const Zt={w:{e:'🧟',hp:40,sp:34,r:11,dmg:8,sz:26},f:{e:'🧟‍♀️',hp:30,sp:55,r:10,dmg:7,sz:24},k:{e:'🧒',hp:20,sp:70,r:8,dmg:5,sz:18},o:{e:'🧓',hp:75,sp:22,r:13,dmg:12,sz:30},wolf:{e:'🐺',hp:25,sp:95,r:9,dmg:6,sz:20},mgr:{e:'🧟',bd:'🏷️',hp:500,sp:55,r:17,dmg:14,sz:46,boss:1},biker:{e:'🏍️',hp:300,sp:40,r:26,dmg:20,sz:58,boss:1},guard:{e:'🧟',bd:'💂',hp:60,sp:40,r:11,dmg:9,sz:26,drop:['stun','pistol']},soldier:{e:'🧟',bd:'🪖',hp:80,sp:38,r:12,dmg:11,sz:28,drop:['hmg','gren']},police:{e:'🧟',bd:'👮',hp:60,sp:42,r:11,dmg:9,sz:26,drop:['pistol','shot']},crawl:{e:'🧟',bd:'🐍',hp:20,sp:40,r:10,dmg:8,sz:22,crawl:1},gymz:{e:'🏋️',bd:'💪',hp:400,sp:46,r:17,dmg:18,sz:44,boss:1,gymz:1},teacher:{e:'🧑‍🏫',bd:'📚',hp:150,sp:36,r:12,dmg:10,sz:28,teacher:1},tow:{e:'🪝',bd:'🚛',hp:700,sp:44,r:19,dmg:18,sz:50,boss:1,tow:1}};
 const ZD={肉品:['#4a2424','food','🥩',1],飲料:['#1f3f4f','drink','🥤',3],食品:['#4a3f1f','food','🥫',3],出口:['#2a2a2a'],生鮮:['#1f4a2c','food','🥬',1],水果:['#4a2a3a','food','🍎',2],寵物:['#3a2f4a','pet','🦴',2],餐飲:['#4a3524','food','🍱',2],後門:['#26262a'],五金:['#3a3a3a'],百貨:['#2f3f3f','drink','🧃',2],日用:['#3f3f2a','food','🍫',1]};
-const IE={food:'🥫',drink:'🥤',pet:'🦴'},SE={fire:'🔥',ice:'🧊',castle:'🏰',wolf:'🐺'};
+const IE={food:'🥫',drink:'🥤',pet:'🦴',key:'🗝️'};
+const SE={fire:'🔥',ice:'🧊',castle:'🏰',wolf:'🐺'};
 const HINT=['牆上刻字：別信火焰，也別信會咬人的。','「鐵皮玩具擋不住它，冰也只是假象。」','「只有高塔下的燈，還亮著。」','「小雅的項鍊……在有旗子的石頭房間。」','「最後一次，記得你為何而來。」'];
-const bs_=[1,2,3];
 function say(t,bs){pz=true;ov.style.display='flex';ov.innerHTML='<div><p>'+t+'</p>'+bs.map((b,i)=>'<button data-i="'+i+'">'+b[0]+'</button>').join('')+'</div>';ov.onclick=e=>{const i=e.target.dataset.i;if(i!=null){aud();ov.style.display='none';pz=false;bs[i][1]()}}}
 function note(t){msg=t;mt=4}
 let SEL='kai';function newP(){const c=CH[SEL];return{id:SEL,mh:c.hp,sm:c.sm,x:180,y:0,hp:c.hp,s:100,wp:[{k:c.w,a:1e9,b:1},null],c:0,cd:0,it:[],f:[0,-1]}}
 const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const PT={ye:`<svg viewBox="0 0 100 130"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d6b2e"/><stop offset="1" stop-color="#131a0e"/></linearGradient></defs><rect width="100" height="130" rx="10" fill="url(#g1)"/><circle cx="50" cy="40" r="34" fill="#fff1"/><path d="M10 130Q12 86 50 82Q88 86 90 130Z" fill="#5a3a22"/><path d="M38 84L50 118L62 84Z" fill="#a8845a"/><path d="M22 112L34 92M78 112L66 92" stroke="#3b2414" stroke-width="3"/><rect x="43" y="68" width="14" height="16" fill="#c99468"/><ellipse cx="50" cy="50" rx="19" ry="22" fill="#e0b088"/><path d="M31 54Q33 82 50 84Q67 82 69 54Q61 68 50 68Q39 68 31 54Z" fill="#3a2a1c"/><path d="M28 42Q30 22 50 22Q70 22 72 42Q60 33 50 33Q40 33 28 42Z" fill="#2a1d12"/><rect x="28" y="36" width="44" height="6" rx="2" fill="#a63030"/><circle cx="42" cy="50" r="2.2" fill="#1a1a1a"/><circle cx="58" cy="50" r="2.2" fill="#1a1a1a"/><path d="M44 58Q50 61 56 58" stroke="#2a1a10" fill="none"/><path d="M10 104L88 70" stroke="#222" stroke-width="5" stroke-linecap="round"/><path d="M72 56Q92 72 80 94" stroke="#111" stroke-width="3" fill="none"/><path d="M80 75L28 97" stroke="#bbb" stroke-width="1"/><ellipse cx="82" cy="119" rx="13" ry="9" fill="#1c1c1c"/><circle cx="73" cy="110" r="7" fill="#1c1c1c"/><path d="M68 104L70 95L75 103ZM76 103L80 95L81 105Z" fill="#1c1c1c"/><circle cx="71" cy="109" r="1.3" fill="#fc6"/></svg>`,kai:`<svg viewBox="0 0 100 130"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a2e1c"/><stop offset="1" stop-color="#1a0c0a"/></linearGradient></defs><rect width="100" height="130" rx="10" fill="url(#g2)"/><circle cx="50" cy="40" r="34" fill="#fff1"/><path d="M8 130Q10 86 50 82Q90 86 92 130Z" fill="#15151a"/><path d="M38 83L50 110L62 83Z" fill="#e8e4da"/><rect x="8" y="116" width="84" height="6" fill="#c9482c"/><rect x="43" y="68" width="14" height="16" fill="#c99468"/><ellipse cx="50" cy="50" rx="18" ry="21" fill="#e6b894"/><path d="M30 46Q30 24 50 24Q70 24 70 46Q62 34 50 34Q38 34 30 46Z" fill="#111"/><rect x="30" y="38" width="40" height="5" fill="#f2f2f2"/><path d="M70 40L83 47L76 54" stroke="#f2f2f2" stroke-width="3" fill="none"/><path d="M37 49L45 51M63 49L55 51" stroke="#111" stroke-width="2.4"/><path d="M44 60H56" stroke="#6a3a2a" stroke-width="2"/><path d="M30 112L90 14" stroke="#e8f0f4" stroke-width="3.5"/><path d="M32 110L90 14" stroke="#8aa" stroke-width=".8"/><path d="M14 126L30 104" stroke="#7a1c1c" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="106" r="5" fill="none" stroke="#d4af37" stroke-width="2"/></svg>`,bo:`<svg viewBox="0 0 100 130"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6a9c"/><stop offset="1" stop-color="#0b1622"/></linearGradient></defs><rect width="100" height="130" rx="10" fill="url(#g3)"/><circle cx="50" cy="40" r="34" fill="#fff1"/><path d="M28 46Q18 80 32 98L68 98Q82 80 72 46Z" fill="#6b4a2a"/><path d="M12 130Q14 88 50 84Q86 88 88 130Z" fill="#e9ecef"/><path d="M30 90L26 130M70 90L74 130" stroke="#2a2f36" stroke-width="6"/><rect x="43" y="68" width="14" height="16" fill="#d6a584"/><ellipse cx="50" cy="50" rx="18" ry="21" fill="#f0c8a4"/><path d="M29 44Q30 22 50 22Q70 22 71 44Q60 32 50 32Q40 32 29 44Z" fill="#7a5530"/><circle cx="41" cy="50" r="7.5" fill="#cfe8ff66" stroke="#222" stroke-width="2"/><circle cx="59" cy="50" r="7.5" fill="#cfe8ff66" stroke="#222" stroke-width="2"/><path d="M48.5 50H51.5" stroke="#222" stroke-width="2"/><circle cx="41" cy="50" r="1.8" fill="#222"/><circle cx="59" cy="50" r="1.8" fill="#222"/><path d="M43 61Q50 67 57 61" stroke="#8a3b2b" stroke-width="2" fill="none"/><rect x="62" y="98" width="3" height="10" fill="#c33"/><rect x="70" y="88" width="9" height="40" rx="3" fill="#444" transform="rotate(25 74 108)"/><path d="M84 62L77 78L86 76L79 94" stroke="#ffe14a" stroke-width="3" fill="none"/></svg>`};
-function dtl(k){const c=CH[k],br=(l,v)=>'<div class="st"><span>'+l+'</span><i><u style="width:'+v+'%;background:'+c.c+'"></u></i></div>';return '<h3 style="margin:0 0 4px;color:'+c.c+'">'+c.n+' <small style="color:#aaa">'+c.t+'</small></h3><i>「'+c.q+'」</i>'+br('血量',c.hp/1.5)+br('速度',c.sm*70)+br('攻擊',c.at)+'<div class="sm">⚔️ '+c.wp+'<br>✨ '+c.ps+'<br>📖 '+c.d+'<br>'+c.bg+'</div><button data-k="'+k+'" data-s="1">選擇 '+c.n+' 出發</button> <a data-k="'+k+'" data-s="2">試玩超市</a> · <a data-k="'+k+'" data-s="3">試玩下水道</a>'}
-function menu(){st=0;P=null;pz=true;music(3);ov.style.display='flex';ov.innerHTML='<div class="sel"><b style="font-size:22px">末日行屍：返家之路</b><p style="font-size:12px;color:#aaa;margin:4px 0">爆發後第 37 天。收音機每晚傳出同一段廣播：「大潤量販店……有水、有藥、有安全的營地。」三個人，同時踏上了 1 號公路。</p><div class="row">'+Object.keys(CH).map(k=>{const c=CH[k];return '<button class="pc" data-p="'+k+'" style="border-color:'+c.c+'">'+PT[k]+'<b style="color:'+c.c+'">'+c.n+'</b><br><small>'+c.t+'</small><br><small>難度 '+stars(c.dif)+'</small></button>'}).join('')+'</div><div id="dt" class="dt">👆 點選上方角色，查看背景故事</div><p style="font-size:11px;color:#777">🔊 點一下畫面開啟配樂｜電腦：方向鍵/WASD、空白鍵</p></div>';ov.onclick=e=>{aud();const p=e.target.closest('[data-p]'),b=e.target.closest('[data-k]');if(p){SEL=p.dataset.p;document.querySelectorAll('.pc').forEach(n=>n.classList.toggle('on',n==p));document.getElementById('dt').innerHTML=dtl(SEL);sfx(4)}else if(b){SEL=b.dataset.k;ov.style.display='none';pz=false;P=null;go(+b.dataset.s)}}}
-function menuB(){st=0;P=null;pz=true;ov.style.display='flex';ov.innerHTML='<div class="sel"><b style="font-size:22px">末日行屍：返家之路</b><p style="font-size:13px;color:#bbb">爆發後第 37 天。收音機每晚傳出同一段廣播：「這裡是大潤量販店……有水、有藥、有安全的營地。」三個人，同時踏上了 1 號公路。</p><div class="cards">'+Object.keys(CH).map(k=>{const c=CH[k],br=(l,v)=>'<div class="st"><span>'+l+'</span><i><u style="width:'+v+'%;background:'+c.c+'"></u></i></div>';return '<div class="cd" style="border-color:'+c.c+'"><div style="font-size:54px;text-align:center">'+c.e+'</div><h3 style="margin:2px 0;color:'+c.c+'">'+c.n+' <small style="color:#aaa">'+c.t+'</small></h3><div style="font-size:12px">難度 '+stars(c.dif)+'</div><p class="q">「'+c.q+'」</p>'+br('血量',c.hp/1.5)+br('速度',c.sm*70)+br('攻擊',c.at)+'<p class="sm">⚔️ '+c.wp+'<br>✨ '+c.ps+'</p><p class="sm">'+c.d+'<br>'+c.bg+'</p><button data-k="'+k+'" data-s="1">選擇 '+c.n+'</button><br><a data-k="'+k+'" data-s="2">試玩超市</a> · <a data-k="'+k+'" data-s="3">試玩下水道</a></div>'}).join('')+'</div><p style="font-size:12px;color:#999">左右滑動選角｜按住畫面為參考點，往上前進、自動開火｜電腦：方向鍵/WASD、空白鍵</p></div>';ov.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;aud();SEL=b.dataset.k;ov.style.display='none';pz=false;P=null;go(+b.dataset.s)}}
-function dogBite(dt){const d=S.dog;if(!d)return;if(st!=2){const dx=P.x-d.x,dy=P.y-d.y,l=hy(dx,dy);if(l>40){d.x+=dx/l*110*dt;d.y+=dy/l*110*dt}}if(P.id=='ye')for(const z of Z){z.sl-=dt;if(!z.wife&&hy(z.x-d.x,z.y-d.y)<50){z.sl=2;if(!z.boss){z.hp-=4*dt;if(z.hp<=0&&!z.dead){z.dead=1;flag.kills++}}}}}
-function menuOld(){st=0;say('<b style="font-size:24px">末日行屍：返家之路</b>\n第 37 天。你是阿凱，沿 1 號公路走向「大潤」量販店——廣播說那裡有營地，失散的妻子小雅與女兒小米或許就在那。\n\n操作：手指按住螢幕為參考點，往上＝前進、往下＝後退、左右＝橫移，並自動開火。\n電腦：方向鍵/WASD，空白鍵攻擊。',[['第一關：公路求生',()=>go(1)],['試玩：超市',()=>go(2)],['試玩：下水道',()=>go(3)]])}
-function go(n,keep){st=n;S={t:0,sh:0,dh:0};Z=[];B=[];I=[];R=[];T=0;if(!keep||!P)P=newP();if(n==1&&!keep)flag={kills:0};
+function dtl(k){const c=CH[k],br=(l,v)=>'<div class="st"><span>'+l+'</span><i><u style="width:'+v+'%;background:'+c.c+'"></u></i></div>';return '<h3 style="margin:0 0 4px;color:'+c.c+'">'+c.n+' <small style="color:#aaa">'+c.t+'</small></h3><i>「'+c.q+'」</i>'+br('血量',c.hp/1.5)+br('速度',c.sm*70)+br('攻擊',c.at)+'<div class="sm">⚔️ '+c.wp+'<br>✨ '+c.ps+'<br>📖 '+c.d+'<br>'+c.bg+'</div><button data-k="'+k+'" data-s="1">選擇 '+c.n+' 出發</button> <a data-k="'+k+'" data-s="4">看第一關 BOSS</a> · <a data-k="'+k+'" data-s="2">試玩超市</a> · <a data-k="'+k+'" data-s="3">試玩下水道</a> · <a data-k="'+k+'" data-s="5">試玩停車場</a>'}
+function menu(){st=0;P=null;pz=true;music(3);ov.style.display='flex';ov.innerHTML='<div class="sel"><b style="font-size:22px">末日行屍：返家之路</b><p style="font-size:12px;color:#aaa;margin:4px 0">爆發後第 37 天。收音機每晚傳出同一段廣播：「大潤量販店……有水、有藥、有安全的營地。」三個人，同時踏上了 1 號公路。</p><div class="row">'+Object.keys(CH).map(k=>{const c=CH[k];return '<button class="pc" data-p="'+k+'" style="border-color:'+c.c+'">'+PT[k]+'<b style="color:'+c.c+'">'+c.n+'</b><br><small>'+c.t+'</small><br><small>難度 '+stars(c.dif)+'</small></button>'}).join('')+'</div><div id="dt" class="dt">👆 點選上方角色，查看背景故事</div><p style="font-size:11px;color:#777">🔊 點一下畫面開啟配樂｜電腦：方向鍵/WASD、空白鍵</p></div>';ov.onclick=e=>{aud();const p=e.target.closest('[data-p]'),b=e.target.closest('[data-k]');if(p){SEL=p.dataset.p;document.querySelectorAll('.pc').forEach(n=>n.classList.toggle('on',n==p));document.getElementById('dt').innerHTML=dtl(SEL);sfx(4)}else if(b){SEL=b.dataset.k;ov.style.display='none';pz=false;P=null;{const q=+b.dataset.s;if(q==4){go(1);P.y=-L+960;S.gi=S.gs.length}else if(q==5)go(4,0,'mart');else go(q)}}}}
+function menuB(){st=0;P=null;pz=true;ov.style.display='flex';ov.innerHTML='<div class="sel"><b style="font-size:22px">末日行屍：返家之路</b><p style="font-size:13px;color:#bbb">爆發後第 37 天。收音機每晚傳出同一段廣播：「這裡是大潤量販店……有水、有藥、有安全的營地。」三個人，同時踏上了 1 號公路。</p><div class="cards">'+Object.keys(CH).map(k=>{const c=CH[k],br=(l,v)=>'<div class="st"><span>'+l+'</span><i><u style="width:'+v+'%;background:'+c.c+'"></u></i></div>';return '<div class="cd" style="border-color:'+c.c+'"><div style="font-size:54px;text-align:center">'+c.e+'</div><h3 style="margin:2px 0;color:'+c.c+'">'+c.n+' <small style="color:#aaa">'+c.t+'</small></h3><div style="font-size:12px">難度 '+stars(c.dif)+'</div><p class="q">「'+c.q+'」</p>'+br('血量',c.hp/1.5)+br('速度',c.sm*70)+br('攻擊',c.at)+'<p class="sm">⚔️ '+c.wp+'<br>✨ '+c.ps+'</p><p class="sm">'+c.d+'<br>'+c.bg+'</p><button data-k="'+k+'" data-s="1">選擇 '+c.n+'</button><br><a data-k="'+k+'" data-s="2">試玩超市</a> · <a data-k="'+k+'" data-s="3">試玩下水道</a> · <a data-k="'+k+'" data-s="5">試玩停車場</a></div>'}).join('')+'</div><p style="font-size:12px;color:#999">左右滑動選角｜按住畫面為參考點，往上前進、自動開火｜電腦：方向鍵/WASD、空白鍵</p></div>';ov.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;aud();SEL=b.dataset.k;ov.style.display='none';pz=false;P=null;go(+b.dataset.s==5?4:+b.dataset.s,0,'mart')}}
+function dogBite(dt){for(const z of Z)if(z.sl>0)z.sl-=dt;const d=S.dog;if(!d)return;d.bt=Math.max(0,(d.bt||0)-dt);d.lu=Math.max(0,(d.lu||0)-dt);
+ let t=null,m=260;for(const z of Z){if(z.wife||z.dead)continue;const q=hy(z.x-d.x,z.y-d.y);if(q<m&&hy(z.x-P.x,z.y-P.y)<320){m=q;t=z}}
+ let gx=P.x,gy=P.y,sp=115,stay=40;if(t){gx=t.x;gy=t.y;sp=190;stay=12}
+ const dx=gx-d.x,dy=gy-d.y,l=hy(dx,dy);if(l>stay){d.x+=dx/l*sp*dt;d.y+=dy/l*sp*dt}d.face=dx;pushOut(d,8);
+ if(t&&l<t.r+16&&d.bt<=0){d.bt=.6;d.lu=.25;d.tg=t;hurt(t,P.id=='ye'?10:5,[0,0]);if(!t.boss)t.sl=P.id=='ye'?2.5:1.5}}
+function go(n,keep,entry){st=n;S={t:0,sh:0,dh:0,entry:entry||'mart'};Z=[];B=[];I=[];R=[];T=0;if(!keep||!P)P=newP();if(n==1&&!keep)flag={kills:0};
  if(n==1){genRoad();if(P.id=='ye')S.dog={x:P.x,y:P.y+20,h:100};music(0);note('向前推進！大型障礙物會擋住殭屍視線')}
  if(n==2){P.x=100;P.y=1300;P.wp=[null,null];P.c=0;P.it=[];P.s=100;if(flag.spare||P.id=='ye')S.dog={x:100,y:1320,h:100};setup2();music(1);note('彈藥已耗盡。找五金區的武器！')}
- if(n==3){P.x=180;P.y=0;P.s=100;if(!P.wp[0]&&!P.wp[1])P.wp[0]={k:'pistol',a:12};if(P.id=='ye'||flag.dog)S.dog={x:P.x,y:P.y+20,h:100};setupMaze();music(2)}}
+ if(n==3){P.x=180;P.y=0;P.s=100;if(!P.wp[0]&&!P.wp[1])P.wp[0]={k:'pistol',a:12};if(P.id=='ye'||flag.dog)S.dog={x:P.x,y:P.y+20,h:100};setupMaze();music(2)}
+ if(n==4){if(!P.wp[0]&&!P.wp[1])P.wp[0]={k:'pistol',a:16};P.s=100;if(P.id=='ye'||flag.dog)S.dog={x:P.x,y:P.y+20,h:100};setupLot();music(0)}}
 function genRoad(){const ty=[['🚗',44,80,'#8a2b2b',1],['🚌',72,170,'#c9a227',1],['🚚',64,130,'#3d5a80',1],['🛢️',24,24,'#555',0],['🚧',46,18,'#d9822b',0],['🏍️',22,40,'#444',0],['🛞',30,30,'#222',0],['📦',32,32,'#8b6b3d',0],['🚙',46,86,'#2b6a4f',1],['🚑',50,100,'#ddd',1]];
  for(let y=-260;y>-L+200;y-=rr(120,190)){const t=ty[(Math.random()*10)|0];R.push({x:rr(52,308-t[1]),y,w:t[1],h:t[2],e:t[0],c:t[3],big:t[4]})}S.dr={x:220,y:-L-34,w:50,h:40};S.gs=[];S.gi=0;for(let y=-1300;y>-L+1300;y-=rr(650,950)){const p=-y/L;S.gs.push({y,n:Math.min(5,1+Math.floor(p*4)+(Math.random()<.4?1:0)),t:p<.3?['w','w','f']:p<.6?['w','w','f','k','o']:['w','f','k','o','o']})}for(let y=-1800;y>-L+800;y-=rr(1400,2000))I.push({x:rr(70,290),y,k:'food',e:'🥫'})}
-function setup2(){const C=450;S.zn=[['肉品','飲料','食品','出口'],['生鮮','水果','寵物','餐飲'],['後門','五金','百貨','日用']];
- const ay=r=>r*C+[rr(25,85),rr(145,245),rr(305,440)][(Math.random()*3)|0];
- for(let r=0;r<3;r++)for(let c=0;c<4;c++){const nm=S.zn[r][c],o=ZD[nm];
-  if(nm!='出口'&&nm!='後門')for(const sy of[110,270]){const ht=(c+r+(sy>200))%2?30:16;R.push({x:c*C+55,y:r*C+sy,w:340,h:24,ht,big:ht>20})}
-  if(o[1])for(let i=0;i<o[3];i++)I.push({x:c*C+rr(40,410),y:ay(r),k:o[1],e:o[2]});
-  if(nm=='五金'){I.push({x:c*C+150,y:r*C+190,k:'axe'},{x:c*C+300,y:r*C+190,k:'saw'})}
-  if(r==0&&c<3)for(let i=0;i<2;i++)Z.push(mk(['w','w','o','f'][(Math.random()*4)|0],c*C+rr(60,390),r*C+rr(40,420)))}
- const eg=['guard','soldier','police'][(Math.random()*3)|0];Z.push(mk(eg,rr(100,900),rr(150,400)));
- note('隨機彩蛋：'+({guard:'守衛',soldier:'軍人',police:'警察'})[eg]+'殭屍潛伏在超市裡')}
-function setup3(){const N=5;S.sg=[];R.push({x:0,y:-3300,w:40,h:3500},{x:320,y:-3300,w:40,h:3500},{x:0,y:-3300,w:360,h:160},{x:0,y:110,w:360,h:60});S.ex=-3100;
- for(let i=0;i<N;i++){const y0=-i*620,yw=y0-420,n=Math.random()<.5?2:3,xs=n==3?[85,180,275]:[110,250];
-  const o=['fire','tank','ice','wolf'].sort(()=>Math.random()-.5),ci=(Math.random()*n)|0,sy=[];for(let k=0;k<n;k++)sy.push(k==ci?'castle':o.pop());
-  let px=40;for(const v of xs){R.push({x:px,y:yw,w:v-35-px,h:30});px=v+35}R.push({x:px,y:yw,w:320-px,h:30});
-  S.sg.push({y0,yw,xs,sy,i});
-  for(let j=0;j<(i?2:1);j++)Z.push(mk(['w','f','k'][(Math.random()*3)|0],rr(80,280),y0-rr(150,340)));
-  I.push({x:rr(70,290),y:y0-rr(100,300),k:'food'})}
- note('找出口：選擇有 🏰 的通道')}
-function mk(t,xx,yy){const d=Zt[t];return{...d,t,mh:d.hp,x:xx,y:yy,ph:Math.random()*6,hc:0,al:0,ct:2,ch:0,pt:0,hx:xx,hy:yy}}
-function mv(){let a=ax,b=ay;if(keys.arrowleft||keys.a)a-=50;if(keys.arrowright||keys.d)a+=50;if(keys.arrowup||keys.w)b-=50;if(keys.arrowdown||keys.s)b+=50;const d=hy(a,b);if(d<8)return[0,0];const k=Math.min(d,50)/d/50;return[a*k,b*k]}
-function pushOut(o,r){for(const q of R){const cx=cl(o.x,q.x,q.x+q.w),cy=cl(o.y,q.y,q.y+q.h),dx=o.x-cx,dy=o.y-cy,d=hy(dx,dy);if(d<r){if(d>0){o.x+=dx/d*(r-d);o.y+=dy/d*(r-d)}else o.y-=r}}}
-function blk(a,b){for(let k=1;k<10;k++){const px=a.x+(b.x-a.x)*k/10,py=a.y+(b.y-a.y)*k/10;for(const q of R)if(q.big&&px>q.x&&px<q.x+q.w&&py>q.y&&py<q.y+q.h)return q}return null}
-function hurt(z,d,f){if(z.wife)return;z.hp-=d;z.x+=f[0]*6;z.y+=f[1]*6;sfx(2);if(z.hp<=0&&!z.dead){z.dead=1;flag.kills++;if(z.boss){S.boss=2;note('BOSS 倒下！大門攻擊 4 次可破壞，或跳進下水道');sfx(3)}else if(z.drop)I.push({x:z.x,y:z.y,k:z.drop[(Math.random()*2)|0]});else if(st>1&&Math.random()<.2)I.push({x:z.x,y:z.y,k:'food'})}}
-function expl(b){if(b.dn)return;b.dn=1;b.l=0;sfx(3);for(const z of Z)if(hy(z.x-b.x,z.y-b.y)<b.ao)hurt(z,b.d,[0,0])}
-function fire(){const w=P.wp[P.c];if(!w){const o=P.wp.findIndex(v=>v);if(o>=0)P.c=o;return}if(P.cd>0)return;const d=WD[w.k];P.cd=d.cd*(P.id=='kai'&&P.hp<P.mh*.3?.85:1);const dm=d.d*(P.id=='bo'&&!w.b?1.25:1);P.at=.28;P.aw=w.k;w.a--;
- if(d.r){sfx(1);const f=P.f;for(const z of Z){const dx=z.x-P.x,dy=z.y-P.y,l=hy(dx,dy)||1;if(l<d.r+z.r&&(l<z.r+10||(dx*f[0]+dy*f[1])/l>.3))hurt(z,dm,f)}}
- else{sfx(0);const a0=Math.atan2(P.f[1],P.f[0]);for(let i=0;i<(d.pel||1);i++){const a=a0+(d.pel?(i-2)*.14:rr(-.03,.03));B.push({x:P.x,y:P.y,vx:Math.cos(a)*d.sp,vy:Math.sin(a)*d.sp,sp:d.sp,d:dm,ao:d.ao,pc:d.pc,l:d.ao?.8:1.3})}}
- if(w.a<=0){P.wp[P.c]=null;note(d.n+'用完了')}}
-function upZ(dt){for(const z of Z){const dx=P.x-z.x,dy=P.y-z.y,d=hy(dx,dy)||1;let vx=0,vy=0;
- if(z.wife){if(z.pet){vx=(P.x+30-z.x)*2;vy=(P.y+26-z.y)*2}else{vx=Math.sin(T*2)*8;vy=22;if(z.y>P.y+520)z.dead=1}}
- else{let a=dx/d,b=dy/d,sp=z.sp*(z.sl>0?.4:1);
-  if(st==1&&S.peace>0){vx=Math.sin(T+z.ph)*22;vy=Math.cos(T*.7+z.ph)*12}
-  else{
-   if(st==1){const q=blk(z,P);if(q){a=Math.sign((q.x+q.w/2<z.x?q.x+q.w+z.r+10:q.x-z.r-10)-z.x)||1;b=0}if(z.y>P.y+560)z.dead=1;if(d>380&&!z.boss)sp*=.3}
-   else{const sees=d<(st==3?170:200)&&!blk(z,P);if(sees)z.al=3;else z.al-=dt;
-    if(z.al<=0){z.pt-=dt;if(z.pt<=0||hy(z.tx-z.x,z.ty-z.y)<12){z.pt=3;z.tx=cl(z.hx+rr(-170,170),30,st==2?1740:S.mw-30);z.ty=z.hy+rr(-140,140)}const q=hy(z.tx-z.x,z.ty-z.y)||1;a=(z.tx-z.x)/q;b=(z.ty-z.y)/q;sp*=.4}}
-   if(z.boss){z.ct-=dt;if(z.ct<0){z.ct=3;z.ch=.8;z.cx=a;z.cy=b}if(z.ch>0){z.ch-=dt;vx=z.cx*320;vy=z.cy*320}else{vx=a*sp;vy=b*sp}}
-   else{const w=Math.sin(T*3+z.ph)*sp*.7;vx=a*sp-b*w;vy=b*sp+a*w}}
-  if(d<z.r+12&&!(st==1&&S.peace>0)){z.hc-=dt;if(z.hc<=0){z.hc=.8;P.hp-=z.dmg;sfx(2)}}}
- z.x+=vx*dt;z.y+=vy*dt;pushOut(z,z.r);const sv=hy(vx,vy);z.wp=(z.wp||0)+sv*dt*.12;z.mv=sv>4;z.fd=[dx/d,dy/d];z.x=cl(z.x,st==1?50:12,st==1?310:st==2?1788:S.mw-12)}}
-function upd(dt){T+=dt;mt-=dt;P.cd-=dt;S.sh-=dt;
- const m=mv(),spd=(st==1?95:60+P.s*.7)*P.sm;
- if(m[0]||m[1]){P.x+=m[0]*spd*dt;P.y+=m[1]*spd*dt;if(st>1){const l=hy(m[0],m[1]);P.f=[m[0]/l,m[1]/l];P.s=Math.max(0,P.s-1.2*dt)}}
- if(st==1){const a=m[0]*.7;P.f=[Math.sin(a),-Math.cos(a)]}
- const mm=hy(m[0],m[1]);P.mv=mm>0;P.ph=(P.ph||0)+mm*spd*dt*.13;const pf=Math.floor(P.ph/Math.PI);if(pf!=P.pf){P.pf=pf;if(P.mv)step()}P.at=Math.max(0,(P.at||0)-dt);
- pushOut(P,10);
- if(st==1){P.x=cl(P.x,52,308);P.y=cl(P.y,-L+5,80)}else if(st==2){P.x=cl(P.x,12,1788);P.y=cl(P.y,12,1338)}else{P.x=cl(P.x,12,S.mw-12);P.y=cl(P.y,12,S.mh-12)}
- if(st==1){if(P.cd<=0)fire()}else if(atk!==false||keys[' '])fire();
- if(st==1)up1(dt);if(st==2)up2(dt);if(st==3)up3(dt);
- upZ(dt);dogBite(dt);
- for(const b of B){b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;
-  for(const q of R)if(b.x>q.x&&b.x<q.x+q.w&&b.y>q.y&&b.y<q.y+q.h){b.l=0;if(b.ao)expl(b)}
-  if(b.l>0)for(const z of Z)if(!z.dead&&!z.wife&&hy(z.x-b.x,z.y-b.y)<z.r+4){if(b.ao)expl(b);else{if(b.h&&b.h.has(z))continue;hurt(z,b.d,[b.vx/b.sp,b.vy/b.sp]);if(b.pc)(b.h=b.h||new Set).add(z);else b.l=0}break}
-  if(b.l<=0&&b.ao&&!b.dn)expl(b);
-  if(st==1&&S.boss==2&&b.l>0){const d=S.dr;if(b.x>d.x&&b.x<d.x+d.w&&b.y>d.y&&b.y<d.y+d.h){b.l=0;S.dh++;sfx(2);note('大門受損 '+S.dh+'/4');if(S.dh>=4)say('門鎖崩裂。門後傳來罐頭滾動聲與低沉的哼歌聲……\n（進入超市後彈藥歸零，需自行搜刮）',[['潛入超市',()=>go(2,1)]])}}}
- B=B.filter(b=>b.l>0);
- for(const i of I)if(hy(i.x-P.x,i.y-P.y)<20){const w=WD[i.k];if(w){const s=P.wp.indexOf(null);if(s>=0){P.wp[s]={k:i.k,a:w.a};i.g=1;note('取得 '+w.n+'！攻擊鈕出現');sfx(4)}else if(!i.n){i.n=1;note('武器欄已滿')}}else if(st==1){P.hp=Math.min(P.mh,P.hp+25);i.g=1;note('撿到食物：HP +25');sfx(4)}else if(P.it.length<5){P.it.push(i.k);i.g=1;sfx(4)}else if(!i.n){i.n=1;note('物品欄已滿')}}
- I=I.filter(i=>!i.g);Z=Z.filter(z=>!z.dead);
- if(P.hp<=0&&!S.dead){S.dead=1;say('你倒下了……',[['重新挑戰本關',()=>go(st)]])}}
-function up1(dt){
- if(S.peace>0){S.peace-=dt;if(S.peace<=0){Z=Z.filter(z=>!z.pet);note('她轉身走進霧裡……殭屍再次逼近')}}
- while(S.gi<S.gs.length&&P.y<S.gs[S.gi].y+620){const g=S.gs[S.gi++];for(let i=0;i<g.n;i++)Z.push(mk(g.t[(Math.random()*g.t.length)|0],rr(70,290),g.y-rr(0,160)))}
- if(!S.egg&&P.y<-L/3){S.egg=1;const w=mk('w',200,P.y-460);w.wife=1;w.e='🧟‍♀️';w.bd=CH[P.id].eb;S.w=w;Z.push(w)}
- if(S.w&&!S.ask&&hy(S.w.x-P.x,S.w.y-P.y)<170){S.ask=1;say(''+CH[P.id].egg+'\n對方認不出你了，也不會攻擊你。',[['開槍',()=>{S.w.dead=1;flag.kills++;note(CH[P.id].kn)}],['放過她',()=>{flag.spare=1;note('她搖搖晃晃地走遠了')}],['帶在身邊',()=>{flag.spare=1;S.peace=30;S.w.pet=1;note('殭屍寵物：30 秒內殭屍不再攻擊')}]])}
- if(!S.boss&&P.y<-L+950){S.boss=1;Z.push(mk('biker',180,-L+300));S.sh=1;sfx(5);note('⚠️ BOSS：公路暴走族行屍')}
- if(S.boss==2&&hy(P.x-80,P.y+L-30)<26)say('你跳進下水道。粉筆字寫著：「跟著有城堡的路走」。\n（跳過超市：沒有補給，只有 12 發子彈）',[['前進',()=>{P.wp=[{k:'pistol',a:12},null];go(3,1)}]])}
-function up2(dt){if(S.dog){const d=S.dog;d.h-=1.3*dt;const dx=P.x-d.x,dy=P.y-d.y,l=hy(dx,dy);if(l>40){d.x+=dx/l*90*dt;d.y+=dy/l*90*dt}
-  if(d.h<45){const i=P.it.indexOf('pet');if(i>=0){P.it.splice(i,1);d.h=100;S.pw=0;note('🐕 小黃吃飽了')}else if(!S.pw){S.pw=1;note('⚠️ 小黃餓了！去寵物用品區找飼料')}}
-  if(d.h<=0){S.dog=null;note('小黃餓死了……')}}
- if(hy(P.x-1575,P.y-70)<36){flag.dog=!!S.dog;say('樓梯盡頭是生鏽的鐵門，門後傳來滴水聲——下水道。',[['進入',()=>go(3,1)]])}}
+const MC=[['肉品','飲料','食品','收銀'],['生鮮','美食','玩具','運動'],['五金','日用','寵物','服務']];
+const ZC={肉品:'#e8a4a4',飲料:'#a4cce8',食品:'#e8d490',收銀:'#d8d8d8',生鮮:'#a8dca0',美食:'#e8c090',玩具:'#e8a8dc',運動:'#a8bce8',五金:'#bcbcbc',日用:'#b0d4d4',寵物:'#d0b0e8',服務:'#cfcfcf'};
+const ZN={肉品:'肉品區',飲料:'飲料區',食品:'食品區',收銀:'收銀廣場',生鮮:'生鮮蔬果區',美食:'餐飲區',玩具:'兒童玩具區',運動:'運動用品區',五金:'五金用品區',日用:'百貨日用區',寵物:'寵物用品區',服務:'手推車・服務台'};
+const ZP={食品:[0,60],飲料:[90,200],日用:[180,300],寵物:[15,45],五金:[0,40]};
+const MI={肉品:['food','🥩',1],飲料:['drink','🥤',3],食品:['food','🥫',3],生鮮:['food','🥬',1],美食:['food','🍱',2],寵物:['pet','🦴',2],日用:['drink','🧃',2],玩具:['food','🍫',1],運動:['drink','💧',2]};
+function fx(t,a,b,w,h,ht,o){const q={t,x:a,y:b,w,h,ht,big:ht>24,sd:Math.random()*999+1,...o};R.push(q);return q}
+function setup2(){S.bd=0;S.bc=8;const X0=30,Y0=230,CW=430,CH=300;S.fl=[];
+ for(let r=0;r<3;r++)for(let c=0;c<4;c++){const nm=MC[r][c],X=X0+c*CW,Y=Y0+r*CH,z={z:nm};S.fl.push([nm,X,Y]);
+  const gd=(yy,ht)=>fx('sh',X+40,Y+yy,350,22,ht,z);
+  if('食品日用寵物五金'.includes(nm)){gd(80,34);gd(190,26)}
+  if(nm=='飲料'){fx('fu',X+20,Y+8,390,26,50,z);gd(130,30);fx('tb',X+60,Y+225,130,40,12,{z:nm,k:'wt'});fx('tb',X+230,Y+225,130,40,12,{z:nm,k:'wt'})}
+  if(nm=='肉品'){fx('fu',X+20,Y+8,390,26,50,{z:nm,k:'meat'});fx('fo',X+30,Y+100,370,42,16,{z:nm,k:'meat'});fx('fo',X+30,Y+200,370,42,16,{z:nm,k:'meat'})}
+  if(nm=='生鮮')for(let i=0;i<4;i++)fx('tb',X+30+(i%2)*210,Y+70+((i/2)|0)*110,160,50,14,{z:nm,k:'fruit'});
+  if(nm=='美食'){fx('ct',X+20,Y+8,390,36,30,z);for(let i=0;i<3;i++){fx('tbl',X+50+i*120,Y+130,64,44,12,z);fx('tbl',X+50+i*120,Y+220,64,44,12,z)}}
+  if(nm=='玩具'){fx('sh',X+20,Y+8,390,22,40,z);for(let i=0;i<3;i++){fx('toy',X+40+i*125,Y+100,100,50,12,z);fx('toy',X+40+i*125,Y+200,100,50,12,z)}}
+  if(nm=='運動'){fx('sh',X+20,Y+8,390,22,40,{z:nm,k:'ball'});fx('hoop',X+70,Y+130,44,16,70,z);fx('hoop',X+310,Y+130,44,16,70,z);fx('gym',X+160,Y+180,80,60,20,z);fx('gym',X+270,Y+215,100,28,14,{z:nm,k:'bench'})}
+  if(nm=='服務'){fx('ct',X+30,Y+20,200,34,26,z);for(let i=0;i<5;i++)fx('cart',X+40+i*70,Y+220,56,28,8,z)}
+  if(nm=='收銀')for(let i=0;i<4;i++)fx('cart',X+30+i*60,Y+230,50,26,8,z)}
+ for(let i=0;i<6;i++)fx('ck',860+i*150,110,110,34,22,{z:'ck',n:i+1});
+ R.push({x:0,y:1140,w:300,h:22,big:1,t:'wall'},{x:380,y:1140,w:1420,h:22,big:1,t:'wall'});
+ for(const a of[[40,1180,100,70],[180,1180,70,60],[420,1180,110,70],[620,1200,80,60],[900,1190,100,70],[1100,1220,80,70],[1300,1180,120,70],[1550,1200,90,70]])fx('pl',a[0],a[1],a[2],a[3],26+(a[0]%3)*8,{z:'pl'});
+ const free=(x0,y0,w,h)=>{for(let k=0;k<30;k++){const p={x:rr(x0,x0+w),y:rr(y0,y0+h)};let ok=1;for(const q of R)if(p.x>q.x-14&&p.x<q.x+q.w+14&&p.y>q.y-(q.ht||0)-6&&p.y<q.y+q.h+14){ok=0;break}if(ok)return p}return{x:x0+w/2,y:y0+h/2}};
+ for(const[nm,X,Y]of S.fl){const m=MI[nm];if(m)for(let i=0;i<m[2];i++){const p=free(X+10,Y+10,CW-20,CH-20);I.push({x:p.x,y:p.y,k:m[0],e:m[1]})}
+  if(nm=='五金'){let p=free(X+10,Y+60,150,200);I.push({x:p.x,y:p.y,k:'axe'});p=free(X+200,Y+60,200,200);I.push({x:p.x,y:p.y,k:'saw'})}
+  const zn={肉品:2,飲料:2,食品:2,玩具:1,運動:1,美食:1}[nm]||0;for(let i=0;i<zn;i++){const p=free(X+10,Y+10,CW-20,CH-20);Z.push(mk(nm=='玩具'?'k':['w','w','o','f'][(Math.random()*4)|0],p.x,p.y))}}
+ const ez=S.fl[(Math.random()*4)|0],ep=free(ez[1]+10,ez[2]+10,410,280);Z.push(mk(['guard','soldier','police'][(Math.random()*3)|0],ep.x,ep.y));
+ const b=mk('mgr',1530,370);Z.push(b);S.bs=b;note('從倉儲後場進入賣場——先到五金區（入口旁）找武器')}
+function paint(g,q,Hh){const w=q.w,h=q.h,ht=q.ht,t=q.t;let s=q.sd;const rn=()=>(s=(s*9301+49297)%233280)/233280,p=ZP[q.z]||[0,360];g.textAlign='center';
+ const pk=(x0,y0,ww,hh,a,b)=>{for(let i=x0;i<x0+ww-6;){const bw=6+rn()*8,bh=hh*(.55+rn()*.4);g.fillStyle='hsl('+(a+rn()*(b-a))+','+(55+rn()*30)+'%,'+(45+rn()*18)+'%)';g.fillRect(i,y0+hh-bh,bw-1,bh);i+=bw}};
+ if(t=='sh'){g.fillStyle='#d4d7db';g.fillRect(0,0,w,h);pk(1,0,w-2,h,p[0],p[1]);g.fillStyle='#7a8088';g.fillRect(0,h,w,ht);const lv=ht>30?3:ht>20?2:1,lh=(ht-4)/lv;for(let l=0;l<lv;l++){const y0=h+2+l*lh;pk(2,y0,w-4,lh-2,p[0],p[1]);g.fillStyle='#5a6068';g.fillRect(0,y0+lh-2,w,2)}
+  if(q.k=='ball')for(let i=0;i<w-12;i+=17){g.fillStyle=['#e8772e','#f2f2f2','#3a7ad8','#3aa860'][(i/17|0)%4];g.beginPath();g.arc(i+10,h+ht*.5,7,0,7);g.fill()}g.fillStyle='#fff9';g.fillRect(0,h+ht-3,w,3)}
+ else if(t=='fu'){const m=q.k=='meat';g.fillStyle='#e4eaee';g.fillRect(0,0,w,h);g.fillStyle='#3b4650';g.fillRect(0,h,w,ht);g.fillStyle='#cfeaf6';g.fillRect(2,h+2,w-4,ht-4);for(let l=0;l<3;l++)pk(3,h+4+l*14,w-6,12,m?345:100,m?362:200);g.fillStyle='#3b4650';for(let i=65;i<w;i+=65)g.fillRect(i,h+2,2,ht-4);g.fillStyle='#fff7';g.fillRect(2,h+2,w-4,4)}
+ else if(t=='fo'){const m=q.k=='meat';g.fillStyle='#e9eff1';g.fillRect(0,0,w,h);g.fillStyle='#8fc7e0';g.fillRect(4,3,w-8,h-6);pk(5,4,w-10,h-8,m?345:180,m?362:220);g.fillStyle='#5f7f94';g.fillRect(0,h,w,ht);g.fillStyle='#fff8';g.fillRect(0,h+3,w,2)}
+ else if(t=='tb'){g.fillStyle='#8a6a3a';g.fillRect(0,0,w,h);for(let i=3;i<w-16;i+=17)for(let j=3;j<h-8;j+=13){if(q.k=='wt'){g.fillStyle='#bfe0f4';g.fillRect(i,j,15,11);g.fillStyle='#4a9ad8';g.fillRect(i+2,j+2,4,7);g.fillRect(i+9,j+2,4,7)}else{g.fillStyle=['#e8772e','#d83a3a','#5ab04a','#f2d03a'][(rn()*4)|0];g.beginPath();g.arc(i+7,j+6,6,0,7);g.fill()}}g.fillStyle='#6b4f2a';g.fillRect(0,h,w,ht)}
+ else if(t=='tbl'){g.fillStyle='#c9a679';g.fillRect(0,0,w,h);g.fillStyle='#8a6a3a';g.fillRect(0,h,w,ht);g.font='18px serif';g.fillText(['🍜','🍔','🍟'][(rn()*3)|0],w/2,h/2+6)}
+ else if(t=='ct'){g.fillStyle='#d8dde0';g.fillRect(0,0,w,h);g.fillStyle='#2b4a8a';g.fillRect(0,h,w,ht);g.fillStyle='#fff';g.fillRect(0,h+ht/2,w,3);g.font='16px serif';if(q.z=='美食')for(let i=20;i<w-10;i+=50)g.fillText(['🍔','🍟','🥤','🍕'][(i/50|0)%4],i,h/2+6)}
+ else if(t=='toy'){g.fillStyle='#f5d36a';g.fillRect(0,0,w,h);g.font='20px serif';for(let i=16;i<w-8;i+=30)g.fillText(['🧸','🚗','🎲','🪀','🤖'][(rn()*5)|0],i,h/2+7);g.fillStyle='#d86a8a';g.fillRect(0,h,w,ht)}
+ else if(t=='hoop'){g.fillStyle='#fff';g.fillRect(2,0,w-4,22);g.strokeStyle='#d33';g.lineWidth=1.5;g.strokeRect(w/2-8,7,16,12);g.fillStyle='#666';g.fillRect(w/2-3,22,6,ht-22);g.strokeStyle='#e8772e';g.lineWidth=2.5;g.beginPath();g.ellipse(w/2,28,10,3,0,0,7);g.stroke();g.strokeStyle='#fffb';g.lineWidth=1;g.beginPath();g.moveTo(w/2-9,29);g.lineTo(w/2-4,40);g.moveTo(w/2+9,29);g.lineTo(w/2+4,40);g.stroke();g.fillStyle='#2a2f35';g.fillRect(0,ht,w,h)}
+ else if(t=='gym'){const b=q.k=='bench';g.fillStyle=b?'#a33':'#2a2f35';g.fillRect(0,0,w,h);g.fillStyle='#666';g.fillRect(0,h,w,ht);if(!b){g.fillStyle='#4a4f56';for(let i=8;i<w-8;i+=10)g.fillRect(i,6,4,h-30);g.fillStyle='#e8c030';g.fillRect(w-24,h-22,18,14)}}
+ else if(t=='ck'){g.fillStyle='#cfd5d8';g.fillRect(0,0,w,h);g.fillStyle='#2a2f35';g.fillRect(6,5,w-40,h-12);g.fillStyle='#888';g.fillRect(w-30,4,24,h-8);g.fillStyle='#2b4a8a';g.fillRect(0,h,w,ht);g.fillStyle='#fff';g.font='bold 14px sans-serif';g.fillText(q.n,w/2,h+ht-5)}
+ else if(t=='pl'){g.fillStyle='#c9a066';g.fillRect(0,0,w,h);g.fillStyle='#a07a44';g.fillRect(0,h,w,ht);g.fillStyle='#e8d8a0';g.fillRect(w/2-2,0,4,h+ht);g.fillStyle='#0003';for(let j=0;j<h+ht;j+=16)g.fillRect(0,j,w,1)}}
+function fxDraw(q){if(q.t=='wall'){x.fillStyle='#4a4f54';x.fillRect(q.x,q.y-14,q.w,q.h+14);x.fillStyle='#6a7075';x.fillRect(q.x,q.y-14,q.w,5);return}
+ if(q.t=='cart'){tx('🛒',q.x+q.w/2,q.y+q.h/2-2,26);return}
+ if(!q.cv){const c=document.createElement('canvas');c.width=q.w*2;c.height=(q.h+q.ht)*2;const g=c.getContext('2d');g.scale(2,2);paint(g,q,q.h+q.ht);q.cv=c}
+ x.fillStyle='#0003';x.fillRect(q.x+3,q.y+q.h-3,q.w,8);x.drawImage(q.cv,q.x,q.y-q.ht,q.w,q.h+q.ht)}
+function drawMart(cx,cy){const CW=430,CH=300;
+ x.fillStyle='#c4cbce';x.fillRect(0,0,1800,1350);x.fillStyle='#8c9498';x.fillRect(0,1150,1800,200);x.fillStyle='#5a6266';x.fillRect(0,0,1800,60);
+ for(const[nm,X,Y]of S.fl){x.globalAlpha=.4;x.fillStyle=ZC[nm];x.fillRect(X,Y,CW,CH);x.globalAlpha=1}
+ x.fillStyle='#0001';for(let a=0;a<1800;a+=60)x.fillRect(a,60,1,1090);for(let a=60;a<1150;a+=60)x.fillRect(0,a,1800,1);
+ x.fillStyle='#3a4044';x.fillRect(0,1290,60,60);x.fillStyle='#111';x.fillRect(6,1296,48,48);x.fillStyle='#fff';x.font='10px sans-serif';x.fillText('裝卸區',30,1284);
+ x.fillStyle='#7a5a3a';x.fillRect(296,1132,8,34);x.fillRect(376,1132,8,34);x.fillStyle='#fff';x.font='bold 11px sans-serif';x.fillText('▲ 賣場',340,1124);
+ x.fillStyle=S.bd?'#2a9a4a':'#7a2a2a';x.fillRect(1710,70,80,80);x.fillStyle='#fff';x.font='bold 16px sans-serif';x.fillText('出口',1750,100);x.font='11px sans-serif';x.fillText(S.bd?'EXIT →':'🔒 封鎖中',1750,124);
+ const vis=q=>q.x<cx+W&&q.x+q.w>cx&&q.y-(q.ht||14)<cy+H&&q.y+q.h>cy;
+ for(const q of R)if(vis(q)&&q.y+q.h<=P.y)fxDraw(q);ent();for(const q of R)if(vis(q)&&q.y+q.h>P.y)fxDraw(q);
+ for(const[nm,X,Y]of S.fl){x.fillStyle='#fff';x.fillRect(X+CW/2-62,Y-14,124,20);x.fillStyle=ZC[nm];x.fillRect(X+CW/2-62,Y-14,124,4);x.fillStyle='#222';x.font='bold 12px sans-serif';x.fillText(ZN[nm],X+CW/2,Y+2)}
+ x.fillStyle='#ffd966';x.font='bold 12px sans-serif';x.fillText('結帳口',1285,100)}
 const MD={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
 function mazeGen(cols,rows){const o=[];for(let i=0;i<cols*rows;i++)o.push({u:0,d:0,l:0,r:0,v:0});const sc=4,stk=[[sc,rows-1]];o[(rows-1)*cols+sc].v=1;
  while(stk.length){const[c,r]=stk[stk.length-1],nb=[[0,-1,'u','d'],[0,1,'d','u'],[-1,0,'l','r'],[1,0,'r','l']].filter(([dx,dy])=>{const a=c+dx,b=r+dy;return a>=0&&b>=0&&a<cols&&b<rows&&!o[b*cols+a].v});if(!nb.length){stk.pop();continue}const[dx,dy,f,g]=nb[(Math.random()*nb.length)|0];o[r*cols+c][f]=1;const n=o[(r+dy)*cols+c+dx];n[g]=1;n.v=1;stk.push([c+dx,r+dy])}return o}
@@ -120,27 +112,263 @@ function setupMaze(){const cols=9,rows=14,C=110,o=mazeGen(cols,rows);S.cols=cols
  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const i=r*cols+c,k=o[i],x0=c*C,y0=r*C;if(!k.u)R.push({x:x0-8,y:y0-8,w:C+16,h:16,big:1});if(!k.l)R.push({x:x0-8,y:y0-8,w:16,h:C+16,big:1});if(r==rows-1)R.push({x:x0-8,y:y0+C-8,w:C+16,h:16,big:1});if(c==cols-1)R.push({x:x0+C-8,y:y0-8,w:16,h:C+16,big:1});
   if(r<rows-3&&Math.random()<.08)Z.push(mk(['w','f','k','o'][(Math.random()*4)|0],x0+C/2,y0+C/2));if(Math.random()<.04)I.push({x:x0+C/2,y:y0+C/2,k:'food',e:'🥫'})}
  P.x=4*C+C/2;P.y=(rows-1)*C+C/2;S.ex={x:ec*C+C/2,y:40};note('粉筆字：「只有城堡的通道，通往出口。」出口在地圖最北端')}
- function drawMaze(cx,cy){const C=110;x.fillStyle='#161d19';x.fillRect(cx,cy,W,H);
+function drawMaze(cx,cy){const C=110;x.fillStyle='#161d19';x.fillRect(cx,cy,W,H);
  for(let r=0;r<S.rows;r++)for(let c=0;c<S.cols;c++){const i=r*S.cols+c,o=S.mz[i],x0=c*C,y0=r*C;if(x0+C<cx-10||x0>cx+W+10||y0+C<cy-10||y0>cy+H+10)continue;x.fillStyle={fire:'#5a3a24',tank:'#3a4034',ice:'#2f4a58',wolf:'#40304a'}[S.tg[i]]||'#3a4b41';x.fillRect(x0+8,y0+8,C-16,C-16);if(o.u)x.fillRect(x0+8,y0-8,C-16,16);if(o.l)x.fillRect(x0-8,y0+8,16,C-16);if((c*7+r*3)%5==0){x.fillStyle='#0003';x.fillRect(x0+36,y0+48,36,6)}}
  for(const s of S.sn){if(flag.spare&&s.s=='castle'){x.strokeStyle='rgba(255,220,100,'+(.4+Math.sin(T*4)*.3)+')';x.beginPath();x.arc(s.x,s.y,22,0,7);x.stroke()}sym(s.s,s.x,s.y)}
  tx('🪜',S.ex.x,S.ex.y,34);ent();x.restore();x.save();const sx=P.x-cx,sy=P.y-cy,gr=x.createRadialGradient(sx,sy,30,sx,sy,240);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.95)');x.fillStyle=gr;x.fillRect(0,0,W,H);x.restore();x.save()}
+
+/* === 第三關：超市前門停車場 === */
+function makeCarSprite(car){
+ const pad=18,c=document.createElement('canvas');c.width=(car.w+pad*2)*2;c.height=(car.h+pad*2)*2;
+ const g=c.getContext('2d');g.scale(2,2);g.translate(pad,pad);
+ const w=car.w,h=car.h,col=car.burnt?'#242426':car.col;
+ g.fillStyle='#0005';g.beginPath();g.ellipse(w/2,h+2,w*.48,5,0,0,7);g.fill();
+ if(car.kind=='bike'||car.kind=='trike'){
+  g.fillStyle='#1d1d22';g.fillRect(3,2,w-6,h-4);
+  g.fillStyle=col;g.fillRect(w*.25,h*.2,w*.5,h*.6);
+  g.fillStyle='#ffe885';g.fillRect(w*.35,1,w*.3,2.5);
+  return c;
+ }
+ g.fillStyle=col;g.beginPath();g.roundRect(2,2,w-4,h-4,6);g.fill();
+ if(car.burnt){g.fillStyle='#111';g.fillRect(4,4,w-8,h-8)}
+ else{
+  g.fillStyle='#8fd3f488';g.fillRect(5,h*.16,w-10,h*.2);g.fillRect(5,h*.68,w-10,h*.16);
+  g.fillStyle='#ffffff38';g.fillRect(w*.22,h*.36,w*.56,h*.3);
+ }
+ g.fillStyle='#181a1e';
+ for(const wx of[0,w-4])for(const wy of[h*.15,h*.72])g.fillRect(wx,wy,4,h*.16);
+ g.fillStyle=car.burnt?'#444':'#fff6a8';g.fillRect(4,1,5,2.5);g.fillRect(w-9,1,5,2.5);
+ g.fillStyle='#b82929';g.fillRect(4,h-3,5,2);g.fillRect(w-9,h-3,5,2);
+ if(car.dmg>0){g.strokeStyle='#111c';g.lineWidth=1.4;g.beginPath();g.moveTo(w*.2,h*.2);g.lineTo(w*.6,h*.5);g.moveTo(w*.7,h*.18);g.lineTo(w*.35,h*.6);g.stroke()}
+ return c;
+}
+function setupLot(){
+ S.mw=1800;S.mh=900;S.cars=[];S.lotItems=[];S.hasKey=0;S.keyDropped=0;S.alarm=0;S.towDefeated=0;
+ S.inVan=0;S.vanSp=0;S.vanHp=120;S.van={x:210,y:450,w:42,h:76,a:-Math.PI/2};
+ S.bobcat={x:1540,y:430,w:34,h:52,t:30,active:0,hp:80};
+ S.gate={x:1140,y:18,w:130,h:34,hp:100,broken:0};
+ S.sewerOut={x:110,y:810};S.martOut={x:900,y:855};
+ if(S.entry=='sewer'){P.x=S.sewerOut.x;P.y=S.sewerOut.y-24;I.push({x:P.x+28,y:P.y-10,k:'food',e:'🥫'});I.push({x:P.x+48,y:P.y-10,k:'drink',e:'🥤'});note('從下水道爬出！旁有後車廂補給，往東找老師殭屍拿鑰匙')}
+ else{P.x=S.martOut.x;P.y=S.martOut.y-26;note('從超市前門進入停車場！往東找老師殭屍拿鑰匙')}
+ const cols=['#d8dce0','#aeb6be','#2c3038','#b83b3b','#2f6fa3','#2e8b57'];
+ const slots=[];
+ for(const bx of[130,540,1040,1450])for(const by of[110,540]){
+  for(let r=0;r<2;r++)for(let c=0;c<6;c++){
+   const sx=bx+c*34,sy=by+r*140;
+   if(Math.abs(sx-900)<55&&by>500)continue;
+   if(Math.abs(sx-1205)<90&&by<180)continue;
+   slots.push({x:sx,y:sy,w:24,h:44});
+  }
+ }
+ slots.sort(()=>Math.random()-.5);
+ const nCars=72;
+ for(let i=0;i<nCars&&i<slots.length;i++){
+  const sl=slots[i],r=Math.random();
+  let kind='sedan',w=22,h=42,big=1,col=cols[(Math.random()*cols.length)|0];
+  if(r<.16){kind='bike';w=14;h=26;big=0}
+  else if(r<.28){kind='van';w=28;h=54;big=1}
+  const tilt=Math.random()<.25?rr(-.26,.26):rr(-.06,.06);
+  const burnt=i<3,crashed=i>=3&&i<10,dmg=burnt?2:(crashed?1:(Math.random()<.2?1:0));
+  const car={x:sl.x+sl.w/2,y:sl.y+sl.h/2,w,h,big,kind,col,tilt,burnt,dmg,loot:Math.random()<.35?(['food','drink','pistol'][((Math.random()*3)|0)]):null,crawl:0,fake:0,trig:0};
+  car.cv=makeCarSprite(car);
+  S.cars.push(car);
+  if(big)R.push({x:car.x-w/2+2,y:car.y-h/2+2,w:w-4,h:h-4,big:1,car});
+ }
+ const cands=S.cars.filter(c=>c.big&&!c.burnt).sort(()=>Math.random()-.5);
+ for(let i=0;i<Math.min(12,cands.length);i++)cands[i].crawl=1;
+ for(let i=12;i<Math.min(12+Math.round(cands.length*.08),cands.length);i++)cands[i].fake=1;
+ const gymCar={x:900,y:450,w:28,h:52,big:1,kind:'sedan',col:'#23262b',tilt:0,burnt:0,dmg:0,gymCar:1};
+ gymCar.cv=makeCarSprite(gymCar);S.cars.push(gymCar);R.push({x:886,y:424,w:28,h:52,big:1,car:gymCar});
+ for(let i=0;i<14;i++)Z.push(mk(['w','f','o'][(Math.random()*3)|0],rr(220,1580),rr(130,760)));
+ for(let i=0;i<6;i++){const cc=cands[i]||{x:600+i*120,y:320};Z.push(mk('f',cc.x+rr(-24,24),cc.y+rr(-24,24)))}
+ const armCfg=[[820,760,'police'],[1540,320,'soldier'],[960,420,'police'],[340,420,'soldier']];
+ S.armedLeft=4;S.armedGot=0;
+ for(const[ax0,ay0,tp]of armCfg){const az=mk(tp,ax0,ay0);az.armz=1;Z.push(az)}
+ const tch=mk('teacher',1630,360);Z.push(tch);S.tch=tch;
+ Z.push(mk('k',1605,335));Z.push(mk('k',1655,335));Z.push(mk('k',1625,390));
+ const tow=mk('tow',260,450);Z.push(tow);S.tow=tow;
+}
+function drawLot(cx,cy){
+ x.fillStyle='#3c4046';x.fillRect(0,0,1800,900);
+ x.fillStyle='#4b5058';
+ x.fillRect(0,300,1800,300);x.fillRect(460,0,80,900);x.fillRect(960,0,80,900);x.fillRect(1380,0,80,900);
+ x.strokeStyle='#e5e7eb55';x.lineWidth=1.5;
+ for(const bx of[130,540,1040,1450])for(const by of[110,540])for(let r=0;r<2;r++)for(let c=0;c<6;c++){
+  const sx=bx+c*34,sy=by+r*140;if(sx+24<cx||sx>cx+W||sy+44<cy||sy>cy+H)continue;
+  x.strokeRect(sx,sy,24,44);
+ }
+ x.fillStyle='#e8d46a88';for(let xx=60;xx<1740;xx+=90)x.fillRect(xx,448,36,3);
+ x.fillStyle='#2b382e';x.fillRect(82,782,56,56);x.strokeStyle='#9ca3af';x.lineWidth=3;x.strokeRect(86,786,48,48);
+ x.fillStyle='#ddd';x.font='bold 10px sans-serif';x.fillText('下水道出口',110,774);
+ x.fillStyle='#525862';x.fillRect(840,860,120,40);x.fillStyle='#ffd966';x.font='bold 11px sans-serif';x.fillText('▲ 超市前門',900,850);
+ x.fillStyle='#2a333d';x.fillRect(1524,412,32,36);x.fillStyle='#fcd34d';x.font='10px sans-serif';x.fillText('繳費亭',1540,404);
+ x.fillStyle=S.gate.broken?'#22c55e44':'#991b1b';x.fillRect(S.gate.x,S.gate.y,S.gate.w,S.gate.h);
+ x.fillStyle='#fff';x.font='bold 12px sans-serif';x.fillText(S.gate.broken?'大門已撞開！前往撤離':'🔒 停車場大門（需鑰匙+廂型車衝撞）',S.gate.x+S.gate.w/2,S.gate.y+18);
+ for(const c of S.cars){
+  if(c.x+40<cx||c.x-40>cx+W||c.y+40<cy||c.y-40>cy+H)continue;
+  const jx=(c.crawl&&!c.trig&&hy(P.x-c.x,P.y-c.y)<140)||(c.fake&&!c.trig&&hy(P.x-c.x,P.y-c.y)<110)?rr(-2.2,2.2):0;
+  x.save();x.translate(c.x+jx,c.y);x.rotate(c.tilt);
+  const cw=c.w+36,ch=c.h+36;x.drawImage(c.cv,-cw/2,-ch/2,cw,ch);
+  if(c.gymCar){x.fillStyle='#facc15';x.font='bold 9px sans-serif';x.fillText('GYM',0,4)}
+  if(c.loot&&!c.looted){x.fillStyle='#34d399';x.beginPath();x.arc(0,0,4,0,7);x.fill()}
+  x.restore();
+  if(c.burnt&&Math.random()<.35){x.fillStyle='#5558';x.beginPath();x.arc(c.x+rr(-8,8),c.y-18-Math.random()*14,rr(4,9),0,7);x.fill()}
+ }
+ x.save();x.translate(S.van.x,S.van.y);x.rotate(S.van.a+Math.PI/2);
+ x.fillStyle='#eab308';x.beginPath();x.roundRect(-21,-38,42,76,7);x.fill();
+ x.fillStyle='#1e293b';x.fillRect(-16,-24,32,14);x.fillStyle='#fef08a';x.fillRect(-15,-37,8,3);x.fillRect(7,-37,8,3);
+ x.fillStyle='#111';x.font='bold 10px sans-serif';x.fillText(S.towDefeated?'廂型車':'🔒廂型車',0,6);x.restore();
+ if(S.bobcat.t>0){x.save();x.translate(S.bobcat.x,S.bobcat.y);
+  x.fillStyle='#f97316';x.beginPath();x.roundRect(-17,-26,34,52,5);x.fill();
+  x.fillStyle='#1f2937';x.fillRect(-13,-14,26,18);
+  x.fillStyle='#fff';x.font='bold 9px sans-serif';x.fillText('小山貓 '+Math.ceil(S.bobcat.t)+'s',0,18);x.restore()}
+ for(const li of S.lotItems){tx(IE[li.k]||(WD[li.k]?WD[li.k].e:'📦'),li.x,li.y+Math.sin(T*3+li.x)*2,20)}
+ ent();
+ if(S.tow&&!S.tow.dead&&S.tow.pullT>0){x.strokeStyle='#f97316';x.lineWidth=3;x.beginPath();x.moveTo(S.tow.x,S.tow.y);x.lineTo(P.x,P.y);x.stroke()}
+ if(S.alarm>0){x.strokeStyle='rgba(239,68,68,'+(.35+Math.sin(T*12)*.25)+')';x.lineWidth=2;x.beginPath();x.arc(P.x,P.y,90+Math.sin(T*8)*15,0,7);x.stroke()}
+}
+function upLot(dt){
+ if(S.alarm>0)S.alarm-=dt;
+ for(const c of S.cars){
+  if(c.loot&&!c.looted&&hy(P.x-c.x,P.y-c.y)<26){c.looted=1;const k=c.loot;if(WD[k]){const s=P.wp.indexOf(null);if(s>=0){P.wp[s]={k,a:WD[k].a};note('後車廂搜出 '+WD[k].n);sfx(4)}else note('後車廂有 '+WD[k].n+' 但武器欄已滿')}else if(P.it.length<5){P.it.push(k);note('後車廂搜出補給');sfx(4)}}
+  if(c.crawl&&!c.trig&&hy(P.x-c.x,P.y-c.y)<90){c.trig=1;const cz=mk('crawl',c.x+rr(-14,14),c.y+rr(-14,14));cz.grab=1.2;Z.push(cz);sfx(2);note('⚠️ 車內竄出爬行殭屍！')}
+  if(c.fake&&!c.trig&&hy(P.x-c.x,P.y-c.y)<85){c.trig=1;sfx(1);note('車身晃了一下……虛驚一場！')}
+  if(c.gymCar&&!c.spawned&&hy(P.x-c.x,P.y-c.y)<120){c.spawned=1;const gz=mk('gymz',c.x,c.y+28);Z.push(gz);S.sh=.4;sfx(5);note('💪 健身殭屍從黑色皮卡跳出！注意槓鈴砸擊')}
+ }
+ if(S.tch&&!S.tch.dead){
+  const td=hy(P.x-S.tch.x,P.y-S.tch.y);
+  if(td<220){S.tch.chSound=(S.tch.chSound||0)-dt;if(S.tch.chSound<=0){S.tch.chSound=Math.max(.35,td/320);sfx(1)}}
+ }
+ if(S.bobcat.t>0&&!S.bobcat.active&&hy(P.x-S.bobcat.x,P.y-S.bobcat.y)<28&&!S.bobcat.cd){
+  S.bobcat.active=1;S.bobcat.cd=1;note('🚜 登上小山貓（剩餘 '+Math.ceil(S.bobcat.t)+' 秒）！撞殭屍直接輾倒')
+ }
+ if(S.bobcat.active){
+  S.bobcat.t-=dt;const m=mv();
+  if(m[0]||m[1]){S.bobcat.x=cl(S.bobcat.x+m[0]*155*dt,24,1776);S.bobcat.y=cl(S.bobcat.y+m[1]*155*dt,24,876)}
+  P.x=S.bobcat.x;P.y=S.bobcat.y;
+  for(const z of Z)if(!z.dead&&hy(z.x-P.x,z.y-P.y)<28)hurt(z,999,[m[0],m[1]]);
+  if(S.bobcat.t<=0||(atk!==false||keys[' ']||keys.e)){S.bobcat.active=0;S.bobcat.cd=.8;P.y+=24;note(S.bobcat.t<=0?'小山貓時間到，引擎熄火！':'已下車，保留剩餘 '+Math.max(0,Math.ceil(S.bobcat.t))+' 秒')}
+ }
+ if(S.bobcat.cd>0)S.bobcat.cd-=dt;
+ if(S.tow&&!S.tow.dead){
+  const hpPct=S.tow.hp/S.tow.mh;
+  if(hpPct<.6&&!S.tow.p2){S.tow.p2=1;S.tow.sp=58;sfx(5);note('拖吊司機進入第二階段：按喇叭引來殭屍並破壞掩體！');for(let i=0;i<2;i++)Z.push(mk('w',S.tow.x+rr(-50,50),S.tow.y+rr(-50,50)))}
+  if(hpPct<.3&&!S.tow.p3){S.tow.p3=1;S.tow.sp=76;note('拖吊司機狂暴衝撞！繞到背後油桶攻擊傷害加倍！')}
+  S.tow.pullCd=(S.tow.pullCd||2)-dt;
+  if(S.tow.pullCd<=0&&hy(P.x-S.tow.x,P.y-S.tow.y)<230&&!blk(S.tow,P)){S.tow.pullCd=4.5;S.tow.pullT=.45;const a=Math.atan2(S.tow.y-P.y,S.tow.x-P.x);P.x+=Math.cos(a)*46;P.y+=Math.sin(a)*46;sfx(2);note('🪝 被鐵鍊鉤拉扯！躲在車後可阻擋')}
+  if(S.tow.pullT>0)S.tow.pullT-=dt;
+ }
+ if(S.towDefeated&&!S.inVan&&hy(P.x-S.van.x,P.y-S.van.y)<36){
+  S.inVan=1;S.van.a=0;note('🚐 已發動黃色廂型車！往北側偏東大門加速衝撞！')
+ }
+ if(S.inVan){
+  const m=mv();
+  if(m[0]||m[1]){S.van.a=Math.atan2(m[1],m[0]);S.vanSp=Math.min(260,S.vanSp+180*dt)}
+  else S.vanSp=Math.max(0,S.vanSp-220*dt);
+  S.van.x=cl(S.van.x+Math.cos(S.van.a)*S.vanSp*dt,28,1772);
+  S.van.y=cl(S.van.y+Math.sin(S.van.a)*S.vanSp*dt,28,872);
+  P.x=S.van.x;P.y=S.van.y;
+  for(const z of Z)if(!z.dead&&S.vanSp>40&&hy(z.x-P.x,z.y-P.y)<34)hurt(z,999,[Math.cos(S.van.a),Math.sin(S.van.a)]);
+  for(const q of R)if(q.car&&S.vanSp>50&&hy(q.car.x-P.x,q.car.y-P.y)<34){q.car.x+=Math.cos(S.van.a)*14;q.car.y+=Math.sin(S.van.a)*14;q.x=q.car.x-q.w/2;q.y=q.car.y-q.h/2;S.vanSp*=.55;S.vanHp-=12;note('撞擊車輛！廂型車耐久 '+Math.max(0,S.vanHp));sfx(2)}
+  if(S.vanHp<=0&&!S.vanDead){S.vanDead=1;say('黃色廂型車損毀拋錨……',[['重新挑戰停車場',()=>go(4,1,S.entry)],['回到選角畫面',menu]])}
+  const g=S.gate;
+  if(!g.broken&&P.x>g.x-16&&P.x<g.x+g.w+16&&P.y<g.y+g.h+24){
+   if(S.vanSp>=135){g.broken=1;S.sh=.6;sfx(3);say('💥 轟——！黃色廂型車撞破停車場大門！\n\n【第三關：超市前門停車場 通關】\n前方公路已暢通，準備迎向第四關營地收尾！',[['回到選角畫面',menu],['重玩停車場',()=>go(4,1,'mart')]])}
+   else if(!(S.gn>T)){S.gn=T+2;S.vanSp*=.4;note('速度還不夠撞破大門！拉開距離助跑再衝一次')}
+  }
+ }
+ if(P.y<55&&P.x>S.gate.x&&P.x<S.gate.x+S.gate.w&&!S.inVan&&!(S.gn>T)){S.gn=T+3;note('大門上鎖，需擊倒西側拖吊司機並開黃色廂型車衝撞！')}
+}
+function mk(t,xx,yy){const d=Zt[t];return{...d,t,mh:d.hp,x:xx,y:yy,ph:Math.random()*6,hc:0,al:0,ct:2,ch:0,pt:0,hx:xx,hy:yy}}
+function mv(){let a=ax,b=ay;if(keys.arrowleft||keys.a)a-=50;if(keys.arrowright||keys.d)a+=50;if(keys.arrowup||keys.w)b-=50;if(keys.arrowdown||keys.s)b+=50;const d=hy(a,b);if(d<8)return[0,0];const k=Math.min(d,50)/d/50;return[a*k,b*k]}
+function pushOut(o,r){for(const q of R){const cx=cl(o.x,q.x,q.x+q.w),cy=cl(o.y,q.y,q.y+q.h),dx=o.x-cx,dy=o.y-cy,d=hy(dx,dy);if(d<r){if(d>0){o.x+=dx/d*(r-d);o.y+=dy/d*(r-d)}else o.y-=r}}}
+function blk(a,b){for(let k=1;k<10;k++){const px=a.x+(b.x-a.x)*k/10,py=a.y+(b.y-a.y)*k/10;for(const q of R)if(q.big&&px>q.x&&px<q.x+q.w&&py>q.y&&py<q.y+q.h)return q}return null}
+function hurt(z,d,f){if(z.wife)return;
+ let mul=1;
+ if(z.tow&&z.p3){const ang=Math.atan2(P.y-z.y,P.x-z.x),back=Math.atan2(-z.fd[1],-z.fd[0]);if(Math.abs(Math.atan2(Math.sin(ang-back),Math.cos(ang-back)))<1.1)mul=2}
+ if(z.t=='soldier'&&Math.abs(Math.atan2(Math.sin(Math.atan2(P.y-z.y,P.x-z.x)-Math.atan2(z.fd[1],z.fd[0])),Math.cos(Math.atan2(P.y-z.y,P.x-z.x)-Math.atan2(z.fd[1],z.fd[0]))))<.8)mul=.7;
+ z.hp-=d*mul;z.x+=f[0]*6;z.y+=f[1]*6;sfx(2);
+ if(z.hp<=0&&!z.dead){z.dead=1;flag.kills++;
+  if(z.t=='mgr'){S.boss=2;note('BOSS 倒下！大門攻擊 4 次可破壞，或跳進下水道');sfx(3)}
+  else if(z.teacher){S.keyDropped=1;S.alarm=8;S.lotItems.push({x:z.x,y:z.y,k:'key'});note('🗝️ 老師殭屍倒下並掉落鑰匙！鬧鐘響起引來周圍殭屍！');for(let i=0;i<3;i++)Z.push(mk('w',z.x+rr(-70,70),z.y+rr(-70,70)))}
+  else if(z.gymz){S.lotItems.push({x:z.x-12,y:z.y,k:'drink',e:'⚡'});S.lotItems.push({x:z.x+12,y:z.y,k:'food',e:'🧰'});note('💪 健身殭屍倒下！掉落能量飲料與急救包')}
+  else if(z.tow){S.towDefeated=1;note('🚛 拖吊司機倒下！快上西側黃色廂型車衝撞北側大門！');sfx(3)}
+  else if(z.drop){
+   S.armedLeft--;
+   let pick=z.drop[(Math.random()*z.drop.length)|0];
+   if(!S.armedGot&&S.armedLeft<=1&&!WD[pick]?.sp){pick=z.drop.find(k=>WD[k]?.sp)||pick}
+   if(WD[pick]?.sp)S.armedGot=1;
+   (st==4?S.lotItems:I).push({x:z.x,y:z.y,k:pick});
+  }
+  else if(st>1&&Math.random()<.25)(st==4?S.lotItems:I).push({x:z.x,y:z.y,k:'food'})}}
+function expl(b){if(b.dn)return;b.dn=1;b.l=0;sfx(3);for(const z of Z)if(hy(z.x-b.x,z.y-b.y)<b.ao)hurt(z,b.d,[0,0])}
+function fire(){const w=P.wp[P.c];if(!w){const o=P.wp.findIndex(v=>v);if(o>=0)P.c=o;return}if(P.cd>0)return;const d=WD[w.k];P.cd=d.cd*(P.id=='kai'&&P.hp<P.mh*.3?.85:1);const dm=d.d*(P.id=='bo'&&!w.b?1.25:1);P.at=.28;P.aw=w.k;w.a--;
+ if(st==4){let best=null,bd=240;for(const z of Z)if(!z.dead&&!z.wife){const q=hy(z.x-P.x,z.y-P.y);if(q<bd&&!blk(P,z)){bd=q;best=z}}if(best){const a=Math.atan2(best.y-P.y,best.x-P.x);P.f=[Math.cos(a),Math.sin(a)];S.locked=best}}
+ if(d.r){sfx(1);const f=P.f;for(const z of Z){const dx=z.x-P.x,dy=z.y-P.y,l=hy(dx,dy)||1;if(l<d.r+z.r&&(l<z.r+10||(dx*f[0]+dy*f[1])/l>.3))hurt(z,dm,f)}}
+ else{sfx(0);const a0=Math.atan2(P.f[1],P.f[0]);for(let i=0;i<(d.pel||1);i++){const a=a0+(d.pel?(i-2)*.14:rr(-.03,.03));B.push({x:P.x,y:P.y,vx:Math.cos(a)*d.sp,vy:Math.sin(a)*d.sp,sp:d.sp,d:dm,ao:d.ao,pc:d.pc,l:d.ao?.8:1.3})}}
+ if(w.a<=0){P.wp[P.c]=null;note(d.n+'用完了')}}
+function upZ(dt){for(const z of Z){const dx=P.x-z.x,dy=P.y-z.y,d=hy(dx,dy)||1;let vx=0,vy=0;
+ if(z.wife){if(z.pet){vx=(P.x+30-z.x)*2;vy=(P.y+26-z.y)*2}else{vx=Math.sin(T*2)*8;vy=22;if(z.y>P.y+520)z.dead=1}}
+ else{let a=dx/d,b=dy/d,sp=z.sp*(z.sl>0?.4:1);
+  if(st==1&&S.peace>0){vx=Math.sin(T+z.ph)*22;vy=Math.cos(T*.7+z.ph)*12}
+  else{
+   if(st==1){const q=blk(z,P);if(q){a=Math.sign((q.x+q.w/2<z.x?q.x+q.w+z.r+10:q.x-z.r-10)-z.x)||1;b=0}if(z.y>P.y+560)z.dead=1;if(d>380&&!z.boss)sp*=.3}
+   else{const sees=d<(st==3?170:210)&&!blk(z,P);if(sees||(st==4&&S.alarm>0&&d<360))z.al=3;else z.al-=dt;
+    if(z.al<=0){z.pt-=dt;if(z.pt<=0||hy(z.tx-z.x,z.ty-z.y)<12){z.pt=3;z.tx=cl(z.hx+rr(-170,170),30,S.mw-30);z.ty=cl(z.hy+rr(-140,140),30,S.mh-30)}const q=hy(z.tx-z.x,z.ty-z.y)||1;a=(z.tx-z.x)/q;b=(z.ty-z.y)/q;sp*=.4}}
+   if(z.boss){z.ct-=dt;if(z.ct<0){z.ct=3;z.ch=.8;z.cx=a;z.cy=b}if(z.ch>0){z.ch-=dt;vx=z.cx*310;vy=z.cy*310}else{vx=a*sp;vy=b*sp}}
+   else{const w=Math.sin(T*3+z.ph)*sp*.7;vx=a*sp-b*w;vy=b*sp+a*w}}
+  if(d<z.r+12&&!(st==1&&S.peace>0)&&!S.bobcat?.active&&!S.inVan){z.hc-=dt;if(z.hc<=0){z.hc=.8;P.hp-=z.dmg;sfx(2);if(z.crawl){P.slowT=2;note('爬行殭屍抓到腳！減速 2 秒')}}}}
+ z.x+=vx*dt;z.y+=vy*dt;pushOut(z,z.r);const sv=hy(vx,vy);z.wp=(z.wp||0)+sv*dt*.12;z.mv=sv>4;z.fd=[dx/d,dy/d];z.x=cl(z.x,st==1?50:12,st==1?310:S.mw-12);z.y=cl(z.y,12,st==1?80:st==2?1338:S.mh-12)}}
+function upd(dt){T+=dt;mt-=dt;P.cd-=dt;S.sh-=dt;if(P.slowT>0)P.slowT-=dt;
+ const m=mv(),spd=(st==1?95:60+P.s*.7)*P.sm*(P.slowT>0?.55:1);
+ if(!S.bobcat?.active&&!S.inVan&&(m[0]||m[1])){P.x+=m[0]*spd*dt;P.y+=m[1]*spd*dt;if(st>1){const l=hy(m[0],m[1]);P.f=[m[0]/l,m[1]/l];P.s=Math.max(0,P.s-1.2*dt)}}
+ if(st==1){const a=m[0]*.7;P.f=[Math.sin(a),-Math.cos(a)]}
+ const mm=hy(m[0],m[1]);P.mv=mm>0;P.ph=(P.ph||0)+mm*spd*dt*.13;const pf=Math.floor(P.ph/Math.PI);if(pf!=P.pf){P.pf=pf;if(P.mv)step()}P.at=Math.max(0,(P.at||0)-dt);
+ if(!S.bobcat?.active&&!S.inVan)pushOut(P,10);
+ if(st==1){P.x=cl(P.x,52,308);P.y=cl(P.y,-L+5,80)}else if(st==2){P.x=cl(P.x,12,1788);P.y=cl(P.y,12,1338)}else{P.x=cl(P.x,12,S.mw-12);P.y=cl(P.y,12,S.mh-12)}
+ if(!S.bobcat?.active&&!S.inVan){if(st==1){if(P.cd<=0)fire()}else if(atk!==false||keys[' '])fire()}
+ if(st==1)up1(dt);if(st==2)up2(dt);if(st==3)up3(dt);if(st==4)upLot(dt);
+ upZ(dt);dogBite(dt);
+ for(const b of B){b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;
+  for(const q of R)if(b.x>q.x&&b.x<q.x+q.w&&b.y>q.y&&b.y<q.y+q.h){b.l=0;if(b.ao)expl(b)}
+  if(b.l>0)for(const z of Z)if(!z.dead&&!z.wife&&hy(z.x-b.x,z.y-b.y)<z.r+4){if(b.ao)expl(b);else{if(b.h&&b.h.has(z))continue;hurt(z,b.d,[b.vx/b.sp,b.vy/b.sp]);if(b.pc)(b.h=b.h||new Set).add(z);else b.l=0}break}
+  if(b.l<=0&&b.ao&&!b.dn)expl(b);
+  if(st==1&&S.boss==2&&b.l>0){const d=S.dr;if(b.x>d.x&&b.x<d.x+d.w&&b.y>d.y&&b.y<d.y+d.h){b.l=0;S.dh++;sfx(2);note('大門受損 '+S.dh+'/4');if(S.dh>=4)say('門鎖崩裂。門後傳來罐頭滾動聲與低沉的哼歌聲……\n（進入超市後彈藥歸零，需自行搜刮）',[['潛入超市',()=>go(2,1)]])}}}
+ B=B.filter(b=>b.l>0);
+ for(const i of I)if(hy(i.x-P.x,i.y-P.y)<20){const w=WD[i.k];if(w){const s=P.wp.indexOf(null);if(s>=0){P.wp[s]={k:i.k,a:w.a};i.g=1;note('取得 '+w.n+'！攻擊鈕出現');sfx(4)}else if(!i.n){i.n=1;note('武器欄已滿')}}else if(st==1){P.hp=Math.min(P.mh,P.hp+25);i.g=1;note('撿到食物：HP +25');sfx(4)}else if(P.it.length<5){P.it.push(i.k);i.g=1;sfx(4)}else if(!i.n){i.n=1;note('物品欄已滿')}}
+ I=I.filter(i=>!i.g);
+ if(st==4&&S.lotItems)for(const li of S.lotItems){if(hy(li.x-P.x,li.y-P.y)<22){
+  if(li.k=='key'){S.hasKey=1;li.g=1;sfx(4);note('🗝️ 取得鑰匙！前往西側尋找拖吊司機與黃色廂型車')}
+  else if(WD[li.k]){const s=P.wp.indexOf(null);if(s>=0){P.wp[s]={k:li.k,a:WD[li.k].a};li.g=1;sfx(4);note('取得 '+WD[li.k].n)}else note('武器欄已滿')}
+  else if(P.it.length<5){P.it.push(li.k);li.g=1;sfx(4);note('撿到補給')}
+ }}
+ if(S.lotItems)S.lotItems=S.lotItems.filter(li=>!li.g);
+ Z=Z.filter(z=>!z.dead);
+ if(P.hp<=0&&!S.dead){S.dead=1;say('你倒下了……',[['重新挑戰本關',()=>go(st,1,S.entry)],['回到選角畫面',menu]])}}
+function up1(dt){
+ if(S.peace>0){S.peace-=dt;if(S.peace<=0){Z=Z.filter(z=>!z.pet);note('她轉身走進霧裡……殭屍再次逼近')}}
+ while(S.gi<S.gs.length&&P.y<S.gs[S.gi].y+620){const g=S.gs[S.gi++];for(let i=0;i<g.n;i++)Z.push(mk(g.t[(Math.random()*g.t.length)|0],rr(70,290),g.y-rr(0,160)))}
+ if(!S.egg&&P.y<-L/3){S.egg=1;const w=mk('w',200,P.y-460);w.wife=1;w.e='🧟‍♀️';w.bd=CH[P.id].eb;S.w=w;Z.push(w)}
+ if(S.w&&!S.ask&&hy(S.w.x-P.x,S.w.y-P.y)<170){S.ask=1;say(''+CH[P.id].egg+'\n對方認不出你了，也不會攻擊你。',[['開槍',()=>{S.w.dead=1;flag.kills++;note(CH[P.id].kn)}],['放過她',()=>{flag.spare=1;note('她搖搖晃晃地走遠了')}],['帶在身邊',()=>{flag.spare=1;S.peace=30;S.w.pet=1;note('殭屍寵物：30 秒內殭屍不再攻擊')}]])}
+ if(!S.boss&&P.y<-L+950){S.boss=1;Z.push(mk('biker',180,-L+300));S.sh=1;sfx(5);note('⚠️ BOSS：公路暴走族行屍')}
+ if(S.boss==2&&hy(P.x-80,P.y+L-30)<26)say('你跳進下水道。粉筆字寫著：「跟著有城堡的路走」。\n（跳過超市：沒有補給，只有 12 發子彈）',[['前進',()=>{P.wp=[{k:'pistol',a:12},null];go(3,1,'sewer')}]])}
+function up2(dt){if(!S.bd&&S.bs&&S.bs.dead){S.bd=1;note('店長倒下了！由右上角結帳口離開');I.push({x:S.bs.x,y:S.bs.y,k:'food',e:'🥫'})}if(!S.bd&&hy(P.x-1740,P.y-110)<70&&!(S.nt>T)){S.nt=T+5;note('結帳口被店長擋住——先擊倒他！')}if(!S.bd&&S.bs&&!S.bs.dead&&hy(P.x-S.bs.x,P.y-S.bs.y)<420){S.bc-=dt;if(S.bc<=0){S.bc=14;note('📢 廣播：員工請到收銀台！');for(let i=0;i<2;i++){const w=mk('w',S.bs.x+rr(-60,60),S.bs.y+rr(40,90));w.al=3;Z.push(w)}}}if(S.dog){const d=S.dog;d.h-=1.3*dt;
+  if(d.h<45){const i=P.it.indexOf('pet');if(i>=0){P.it.splice(i,1);d.h=100;S.pw=0;note('🐕 小黃吃飽了')}else if(!S.pw){S.pw=1;note('⚠️ 小黃餓了！去寵物用品區找飼料')}}
+  if(d.h<=0){S.dog=null;note('小黃餓死了……')}}
+ if(S.bd&&hy(P.x-1740,P.y-110)<45){flag.dog=!!S.dog;say('你穿過結帳口，推開玻璃門，走進超市前門停車場！',[['進入停車場',()=>go(4,1,'mart')]])}}
 function up3(dt){const h=S.tg[Math.floor(P.y/110)*S.cols+Math.floor(P.x/110)];P.sm=CH[P.id].sm*(h=='tank'?.6:1);if(h!==S.lh){S.lh=h;if(h)note(({fire:'🔥 火焰通道：灰熱！快退出去',tank:'🛡️ 坦克殘骸通道：行動受阻',ice:'🧊 冰晶通道：體力快速流失',wolf:'🐺 狼巢通道：小心！'})[h])}
  if(h=='fire')P.hp-=6*dt;if(h=='ice')P.s=Math.max(0,P.s-8*dt);
- if(P.y<S.ex.y+10&&Math.abs(P.x-S.ex.x)<55&&!S.fin){S.fin=1;say('你爬上梯子推開鐵蓋——晨光下，遠方高塔插著一面破舊的旗子。\n'+(flag.spare?'\n（你曾放過他：遠處有一點銀光閃了一下）':'')+(flag.dog||P.id=='ye'?'\n狗狗在洞口搭著尾巴等你。':'')+'\n\n【序章完】\n下一關預告：〈屋頂塔台防守〉',[['回到標題',menu]])}}
-function up3Old(dt){for(const g of S.sg)if(!g.done&&P.y<g.yw-6&&P.y>g.yw-60){const k=g.xs.findIndex(v=>Math.abs(P.x-v)<36);if(k<0)continue;const s=g.sy[k];
-  if(s=='castle'){g.done=1;note('🏰 城堡的刻痕——走對了！')}
-  else{if(s=='fire'){P.hp-=15;note('🔥 火舌噴出！退回岔路')}if(s=='tank'){P.hp-=8;note('坦克殘骸擋路，被震退')}if(s=='ice'){P.s=Math.max(0,P.s-30);note('🧊 冰面打滑，被滑回岔路')}if(s=='wolf'){P.hp-=5;for(let i=0;i<2;i++){const w=mk('wolf',P.x+rr(-30,30),g.yw+70);w.al=3;Z.push(w)}note('🐺 狼群！')}sfx(2);P.y=g.yw+110}}
- if(P.y<S.ex+30&&!S.fin){S.fin=1;say('你爬上梯子推開鐵蓋——晨光下，遠方高塔插著一面破舊的旗子。\n'+(flag.spare?'\n（你曾放過她：小雅的項鍊在遠處閃了一下）':'')+(flag.dog?'\n小黃搖著尾巴在洞口等你。':'')+'\n\n【序章完】\n下一關預告：〈屋頂塔台防守〉',[['回到標題',menu]])}}
+ if(P.y<S.ex.y+10&&Math.abs(P.x-S.ex.x)<55&&!S.fin){S.fin=1;say('你爬上梯子推開鐵蓋——晨光透進停車場西南角，前方就是超市前門停車場！',[['進入停車場',()=>go(4,1,'sewer')]])}}
 function use(i){const k=P.it[i];if(!k)return;if(k=='food'){P.hp=Math.min(P.mh,P.hp+25);note('食物：HP +25')}else if(k=='drink'){P.s=Math.min(100,P.s+40);note('飲料：體力 +40，移動更快')}else{note('寵物飼料，留給毛孩');return}P.it.splice(i,1);sfx(4)}
 /* input */
 function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
-cv.onpointerdown=e=>{aud();if(!P||pz)return;const[px,py]=pos(e);
+cv.onpointerdown=e=>{aud();if(!P||pz)return;const[px,py]=pos(e);if(px>296&&px<352&&py>74&&py<96){pauseMenu();return}
  if(st>1){if(hy(px-328,py-585)<30){atk=e.pointerId;return}
   if(py>598){for(let i=0;i<5;i++)if(px>8+i*40&&px<44+i*40){use(i);return}for(let j=0;j<2;j++)if(px>208+j*42&&px<244+j*42){P.c=j;return}}}
  if(mp===null){mp=e.pointerId;org=[px,py];ax=ay=0}};
 cv.onpointermove=e=>{if(e.pointerId==mp){const[px,py]=pos(e);ax=px-org[0];ay=py-org[1]}};
 const up_=e=>{if(e.pointerId==mp){mp=null;ax=ay=0}if(e.pointerId==atk)atk=false};cv.onpointerup=cv.onpointercancel=up_;
-onkeydown=e=>{keys[e.key.toLowerCase()]=1;if(e.key.startsWith('Arrow')||e.key==' ')e.preventDefault()};onkeyup=e=>keys[e.key.toLowerCase()]=0;
+onkeydown=e=>{if(e.key=='Escape'&&st&&P&&!pz)pauseMenu();keys[e.key.toLowerCase()]=1;if(e.key.startsWith('Arrow')||e.key==' ')e.preventDefault()};onkeyup=e=>keys[e.key.toLowerCase()]=0;
 /* audio */
 let AC,mg,dl,iv,th=-1;const mf=n=>440*2**((n-69)/12);
 function aud(){if(AC){AC.resume();return}AC=new(window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=.3;mg.connect(AC.destination);dl=AC.createDelay(1);dl.delayTime.value=.42;const fb=AC.createGain();fb.gain.value=.5;dl.connect(fb);fb.connect(dl);dl.connect(mg);if(th>=0)music(th)}
@@ -154,7 +382,7 @@ function sfx(k){if(!AC)return;const t=AC.currentTime;if(k==0)tn(rr(150,220),t,.0
 /* draw */
 function tx(e,a,b,s){x.font=s+'px serif';x.fillText(e,a,b)}
 function bar(a,b,w,h,v,c){x.fillStyle='#222';x.fillRect(a,b,w,h);x.fillStyle=c;x.fillRect(a,b,w*cl(v,0,1),h)}
-const ZF={w:{sh:'#5b6b4a',pa:'#3a3a44',hr:'#2a2a2a',sk:'#9fb58a'},f:{sh:'#9b3a5a',pa:'#2a2a3a',hr:'#4a2a1a',sk:'#a6bd96'},k:{sc:.62,sh:'#3a7ab0',pa:'#445',hr:'#222',sk:'#a3b890'},o:{sc:1.05,sh:'#777',pa:'#554',hr:'#ddd',sk:'#8fa585'},biker:{sc:1.9,sh:'#1c1c20',pa:'#111',hr:'#444',sk:'#8da080',hel:1},guard:{sh:'#2a3a6a',pa:'#1a2a4a',hr:'#222',sk:'#9fb58a',cap:'#1a2a50'},soldier:{sh:'#4a5a3a',pa:'#3a4a2a',hr:'#222',sk:'#9fb58a',cap:'#3a4a2a'},police:{sh:'#1f3a7a',pa:'#14244a',hr:'#222',sk:'#9fb58a',cap:'#142a5a'}};
+const ZF={w:{sh:'#5b6b4a',pa:'#3a3a44',hr:'#2a2a2a',sk:'#9fb58a'},f:{sh:'#9b3a5a',pa:'#2a2a3a',hr:'#4a2a1a',sk:'#a6bd96'},k:{sc:.62,sh:'#3a7ab0',pa:'#445',hr:'#222',sk:'#a3b890'},o:{sc:1.05,sh:'#777',pa:'#554',hr:'#ddd',sk:'#8fa585'},mgr:{sc:1.5,sh:'#2b4a8a',pa:'#222',hr:'#222',sk:'#9fb58a',cap:'#2b4a8a'},biker:{sc:1.9,sh:'#1c1c20',pa:'#111',hr:'#444',sk:'#8da080',hel:1},guard:{sh:'#2a3a6a',pa:'#1a2a4a',hr:'#222',sk:'#9fb58a',cap:'#1a2a50'},soldier:{sh:'#4a5a3a',pa:'#3a4a2a',hr:'#222',sk:'#9fb58a',cap:'#3a4a2a'},police:{sh:'#1f3a7a',pa:'#14244a',hr:'#222',sk:'#9fb58a',cap:'#142a5a'},crawl:{sc:.78,sh:'#4b5563',pa:'#374151',hr:'#222',sk:'#86efac'},gymz:{sc:1.55,sh:'#1f2937',pa:'#111827',hr:'#374151',sk:'#a3e635'},teacher:{sc:1.05,sh:'#6d28d9',pa:'#312e81',hr:'#3b2f2f',sk:'#cbd5e1'},tow:{sc:1.7,sh:'#b45309',pa:'#1e293b',hr:'#111',sk:'#94a3b8'}};
 const FG={ye:{sh:'#5a3a22',pa:'#3a3a2a',hr:'#2a1d12',sk:'#e0b088'},kai:{sh:'#17171c',pa:'#262630',hr:'#111',sk:'#e6b894'},bo:{sh:'#e9ecef',pa:'#445',hr:'#7a5530',sk:'#f0c8a4'}};
 const WV={katana:[28,'#e8f0f4',2.5],axe:[18,'#aaa',4],saw:[17,'#d33',5],wrench:[16,'#bbb',4],stun:[18,'#ff0',3],cross:[16,'#5a4a3a',4],pistol:[9,'#222',4],shot:[16,'#333',4],hmg:[18,'#222',5],gren:[5,'#363',6]};
 function step(){if(!AC)return;const t=AC.currentTime;if(st==3){tn(rr(110,150),t,.09,'sine',.07,1);tn(rr(1800,2600),t+.02,.04,'square',.01,1)}else if(st==2)tn(rr(900,1100),t,.03,'square',.025);else tn(rr(70,100),t,.06,'triangle',.06)}
@@ -176,17 +404,18 @@ function fig(px,py,o){const sc=o.sc||1,ph=o.ph||0,mv=o.mv?1:0,bob=Math.abs(Math.
  if(o.hel){x.fillStyle='#888';x.beginPath();x.arc(0,hh,7,Math.PI,0);x.fill();x.fillStyle='#222';x.fillRect(-7,hh-1,14,2)}
  x.fillStyle=o.z?'#d33':'#111';x.fillRect(-3.2,hh-.5,1.8,1.8);x.fillRect(1.6,hh-.5,1.8,1.8);
  if(o.k=='bo'){x.strokeStyle='#222';x.lineWidth=1.1;x.beginPath();x.arc(-2.6,hh+.3,2.6,0,7);x.moveTo(5.2,hh+.3);x.arc(2.6,hh+.3,2.6,0,7);x.stroke()}
- if(o.z){x.fillStyle='#400';x.fillRect(-2,hh+3,4,1.5)}
+ if(o.z){x.fillStyle='#400';x.fillRect(-2,hh+3,4,1.5)}if(o.hd&&o.hd.complete){x.save();x.beginPath();x.arc(0,hh,8.5,0,7);x.clip();x.drawImage(o.hd,-8.5,hh-8.5,17,17);x.fillStyle='rgba(70,150,60,.22)';x.fillRect(-9,hh-9,18,18);x.fillStyle='rgba(120,0,0,.55)';x.fillRect(-1,hh-8,1.6,7);x.restore();x.strokeStyle='#111';x.lineWidth=1.2;x.beginPath();x.arc(0,hh,8.5,0,7);x.stroke()}
  x.restore()}
-function drawP(){const w=P.wp[P.c],wk=(w&&w.k)||P.aw,d=WD[wk]||{};fig(P.x,P.y,{...FG[P.id],k:P.id,ph:P.ph,mv:P.mv,fa:Math.atan2(P.f[1],P.f[0]),wk,at:P.at>0?P.at/.28:0,mel:!!d.r})}
-function drawZ(z){if(z.t=='wolf')return drawDog(z,1);const f=z.wife?{...ZF.w,sh:'#c0392b',hr:'#2a1a10'}:ZF[z.t]||ZF.w;fig(z.x,z.y,{...f,z:1,ph:z.wp,mv:z.mv,fd:z.fd,at:z.hc>.55?(z.hc-.55)/.25:0})}
-function drawDog(d,w){let ph;if(w)ph=d.wp||0;else{ph=d.wp=(d.wp||0)+hy(d.x-(d.lx??d.x),d.y-(d.ly??d.y))*.25;d.lx=d.x;d.ly=d.y}const s=((w?(d.fd||[1])[0]:P.x-d.x)<0)?-1:1,c=w?'#6a6a6a':'#1c1c1c';x.save();x.translate(d.x,d.y);x.scale(s,1);x.fillStyle='#0005';x.beginPath();x.ellipse(0,9,12,3,0,0,7);x.fill();x.strokeStyle=c;x.lineWidth=3.5;x.lineCap='round';for(let i=0;i<4;i++){const lx=i<2?7:-7,sw=Math.sin(ph+(i%2)*Math.PI)*4;x.beginPath();x.moveTo(lx,3);x.lineTo(lx+sw,10);x.stroke()}x.fillStyle=c;x.beginPath();x.ellipse(0,0,12,6,0,0,7);x.fill();x.beginPath();x.arc(13,-3,5,0,7);x.fill();x.fillRect(14,-1,6,4);x.beginPath();x.moveTo(11,-6);x.lineTo(13,-12);x.lineTo(16,-6);x.fill();x.lineWidth=3;x.beginPath();x.moveTo(-11,-2);x.lineTo(-17,-7+Math.sin(T*8)*2);x.stroke();x.fillStyle=w?'#f33':'#fc6';x.fillRect(14,-5,2,2);x.restore()}
+function drawP(){if(S.bobcat?.active||S.inVan)return;const w=P.wp[P.c],wk=(w&&w.k)||P.aw,d=WD[wk]||{};fig(P.x,P.y,{...FG[P.id],k:P.id,ph:P.ph,mv:P.mv,fa:Math.atan2(P.f[1],P.f[0]),wk,at:P.at>0?P.at/.28:0,mel:!!d.r})}
+function drawZ(z){if(z.t=='wolf')return drawDog(z,1);const f=z.wife?{...ZF.w,sh:'#c0392b',hr:'#2a1a10'}:ZF[z.t]||ZF.w;fig(z.x,z.y,{...f,hd:z.t=='biker'?BH:z.t=='mgr'?BH2:null,z:1,ph:z.wp,mv:z.mv,fd:z.fd,at:z.hc>.55?(z.hc-.55)/.25:0});if(z.ch>0)tx('🛒',z.x+z.cx*22,z.y+z.cy*22+6,30);if(z.gymz&&z.ch>0)tx('🏋️',z.x+z.cx*20,z.y+z.cy*20+4,28)}
+function drawDog(d,w){let ph;if(w)ph=d.wp||0;else{ph=d.wp=(d.wp||0)+hy(d.x-(d.lx??d.x),d.y-(d.ly??d.y))*.25;d.lx=d.x;d.ly=d.y}const s=((w?(d.fd||[1])[0]:(d.face??P.x-d.x))<0)?-1:1,c=w?'#6a6a6a':'#1c1c1c';x.save();x.translate(d.x,d.y);x.scale(s,1);x.fillStyle='#0005';x.beginPath();x.ellipse(0,9,12,3,0,0,7);x.fill();x.strokeStyle=c;x.lineWidth=3.5;x.lineCap='round';for(let i=0;i<4;i++){const lx=i<2?7:-7,sw=Math.sin(ph+(i%2)*Math.PI)*4;x.beginPath();x.moveTo(lx,3);x.lineTo(lx+sw,10);x.stroke()}x.fillStyle=c;x.beginPath();x.ellipse(0,0,12,6,0,0,7);x.fill();x.beginPath();x.arc(13,-3,5,0,7);x.fill();x.fillRect(14,-1,6,4);x.beginPath();x.moveTo(11,-6);x.lineTo(13,-12);x.lineTo(16,-6);x.fill();x.lineWidth=3;x.beginPath();x.moveTo(-11,-2);x.lineTo(-17,-7+Math.sin(T*8)*2);x.stroke();x.fillStyle=w?'#f33':'#fc6';x.fillRect(14,-5,2,2);x.restore()}
+function pauseMenu(){say('遊戲暫停',[['繼續',()=>{}],['回到選角畫面',()=>{mp=null;ax=ay=0;atk=false;menu()}]])}
+function menuBtn(){if(!st||!P)return;x.fillStyle='#000a';x.fillRect(296,74,56,22);x.fillStyle='#fff';x.font='bold 12px sans-serif';x.textAlign='center';x.fillText('☰ 選角',324,85)}
 function ent(){for(const i of I){const w=WD[i.k];tx(i.e||(w?w.e:IE[i.k]),i.x,i.y+Math.sin(T*3+i.x)*2,20);if(w){x.fillStyle='#ff0';x.font='10px sans-serif';x.fillText(w.n,i.x,i.y-16)}}
  for(const z of Z){drawZ(z);if(z.bd)tx(z.bd,z.x,z.y-z.sz*.9,14);if(z.al>0&&st>1)tx('❗',z.x,z.y-z.sz*.8,12);if(z.hp<z.mh){x.fillStyle='#400';x.fillRect(z.x-14,z.y-z.sz*.7,28,3);x.fillStyle='#e33';x.fillRect(z.x-14,z.y-z.sz*.7,28*z.hp/z.mh,3)}}
- if(S.dog)drawDog(S.dog);
+ if(S.dog){drawDog(S.dog);const g=S.dog;if(g.lu>0&&g.tg)tx('💢',g.tg.x,g.tg.y-24,16)}
  drawP();
  for(const b of B){x.fillStyle=b.ao?'#f80':'#ff6';x.fillRect(b.x-2,b.y-2,4,4)}}
-function shelf(q){const t=q.ht;x.fillStyle='#0004';x.fillRect(q.x+4,q.y+q.h-4,q.w,10);x.fillStyle='#9a8f7a';x.fillRect(q.x,q.y-t,q.w,q.h);x.fillStyle='#5b5444';x.fillRect(q.x,q.y-t+q.h,q.w,t);for(let i=0;i<12;i++){x.fillStyle='hsl('+(i*53+q.x)%360+',50%,55%)';x.fillRect(q.x+5+i*27,q.y-t+q.h+3,18,Math.max(4,t-6))}}
 function sym(k,a,b){if(k=='tank'){x.fillStyle='#6b7a4a';x.fillRect(a-14,b-6,28,14);x.fillRect(a-8,b-12,16,8);x.fillRect(a,b-10,18,3)}else tx(SE[k],a,b,26)}
 function draw(){x.setTransform(2,0,0,2,0,0);x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';x.fillRect(0,0,W,H);if(!st||!P)return;
  let cx=0,cy;if(st==1)cy=P.y-440;else if(st==2){cx=cl(P.x-W/2,0,1800-W);cy=cl(P.y-H*.55,0,1350-H)}else{cx=cl(P.x-W/2,-30,S.mw-W+30);cy=cl(P.y-H*.55,-30,S.mh-H+30)}
@@ -194,19 +423,14 @@ function draw(){x.setTransform(2,0,0,2,0,0);x.textAlign='center';x.textBaseline=
  if(st==1){x.fillStyle='#2d3a28';x.fillRect(0,cy,W,H);x.fillStyle='#3a3a3e';x.fillRect(40,cy,280,H);x.fillStyle='#e8d46a';for(let y=Math.floor(cy/60)*60;y<cy+H;y+=60)x.fillRect(178,y,4,30);x.fillStyle='#ddd';x.fillRect(44,cy,2,H);x.fillRect(314,cy,2,H);
   for(const q of R)if(q.y+q.h>cy&&q.y<cy+H){x.fillStyle=q.c;x.fillRect(q.x,q.y,q.w,q.h);tx(q.e,q.x+q.w/2,q.y+q.h/2,Math.min(Math.max(q.w,q.h)*.7,60))}
   x.fillStyle='#4a4a52';x.fillRect(130,-L-120,200,90);tx('🏬',230,-L-80,60);x.fillStyle=S.dh>=4?'#222':'#6b4a2a';x.fillRect(S.dr.x,S.dr.y,S.dr.w,S.dr.h);tx('🔒',S.dr.x+25,S.dr.y+20,18);x.fillStyle='#111';x.beginPath();x.arc(80,-L+30,16,0,7);x.fill();tx('🕳️',80,-L+30,22);ent()}
- else if(st==2){const C=450;for(let r=0;r<3;r++)for(let c=0;c<4;c++){const nm=S.zn[r][c];x.fillStyle=ZD[nm][0];x.fillRect(c*C,r*C,C,C);x.strokeStyle='#0006';x.strokeRect(c*C,r*C,C,C);x.fillStyle='#fff3';x.font='bold 30px sans-serif';x.textAlign='left';x.fillText(nm+'區',c*C+14,r*C+22);x.textAlign='center'}
-  tx('🚪',1575,50,34);x.fillStyle='#ffd966';x.font='11px sans-serif';x.fillText('出口',1575,84);tx('🚪',50,1330,26);
-  for(const q of R)if(q.y+q.h<=P.y)shelf(q);ent();for(const q of R)if(q.y+q.h>P.y)shelf(q)}
- else if(st==3)drawMaze(cx,cy);else if(0){x.fillStyle='#1c2622';x.fillRect(40,cy,280,H);x.fillStyle='#14201b';for(let y=Math.floor(cy/90)*90;y<cy+H;y+=90)x.fillRect(150,y,60,6);
-  for(const q of R){x.fillStyle='#33453b';x.fillRect(q.x,q.y,q.w,q.h)}
-  for(const g of S.sg){x.fillStyle='#8f9a8a';x.font='11px sans-serif';x.fillText(HINT[g.i],180,g.yw+150);g.xs.forEach((v,k)=>{x.fillStyle='#000';x.fillRect(v-35,g.yw,70,30);sym(g.sy[k],v,g.yw+55);if(flag.spare&&g.sy[k]=='castle'){x.strokeStyle='rgba(255,220,100,'+(.4+Math.sin(T*4)*.3)+')';x.beginPath();x.arc(v,g.yw+55,24,0,7);x.stroke()}})}
-  tx('🪜',180,S.ex,34);ent();
-  x.restore();x.save();const sx=P.x-cx,sy=P.y-cy,gr=x.createRadialGradient(sx,sy,30,sx,sy,200);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.95)');x.fillStyle=gr;x.fillRect(0,0,W,H);x.restore();x.save()}
- x.restore();hud()}
+ else if(st==2)drawMart(cx,cy);
+ else if(st==3)drawMaze(cx,cy);
+ else if(st==4)drawLot(cx,cy);
+ x.restore();hud();menuBtn()}
 function hud(){x.fillStyle='#000a';x.fillRect(0,0,W,44);bar(8,8,120,10,P.hp/P.mh,'#d33');bar(8,24,120,8,P.s/100,'#3a9');x.fillStyle='#fff';x.font='11px sans-serif';x.textAlign='left';x.fillText('HP '+Math.ceil(P.hp),134,13);x.fillText('體力',134,28);
- x.textAlign='right';x.fillText(st==1?'里程 '+(-P.y/L*4).toFixed(2)+' / 4 km'+(S.peace>0?' 🧟寵物 '+Math.ceil(S.peace)+'s':''):st==2?'第二關：超市':'第三關：下水道',352,13);x.fillText('擊殺 '+flag.kills,352,28);
- const bn=st==1?(S.boss==2?'擊毀大門（4 發）或走進下水道':''):st==2?(P.wp.some(v=>v)?'搜刮補給，出口在右上角':'前往五金區（底部中間）取得武器'):'選擇有 🏰 的通道，找到出口';
- const t=mt>0?msg:bn;if(t){x.textAlign='center';x.fillStyle='#000b';x.fillRect(10,48,340,22);x.fillStyle='#ffd966';x.font='13px sans-serif';x.fillText(t,180,59)}
+ x.textAlign='right';x.fillText(st==1?'里程 '+(-P.y/L*4).toFixed(2)+' / 4 km'+(S.peace>0?' 🧟寵物 '+Math.ceil(S.peace)+'s':''):st==2?'第二關：超市':st==3?'第二關：下水道':'第三關：停車場'+(S.hasKey?' 🗝️':''),352,13);x.fillText('擊殺 '+flag.kills,352,28);
+ const bn=st==1?(S.boss==2?'擊毀大門（4 發）或走進下水道':''):st==2?(P.wp.some(v=>v)?'搜刮補給，擊倒店長後由右上角結帳口離開':'前往五金區（入口旁）取得武器'):st==3?'選擇有 🏰 的通道，找到出口':(S.inVan?'加速衝撞北側偏東大門！（速度 '+Math.round(S.vanSp)+'）':S.towDefeated?'上西側黃色廂型車準備撞門':S.hasKey?'前往西側擊倒拖吊司機':'往東找老師殭屍拿鑰匙');
+ const t=mt>0?msg:bn;if(t){x.textAlign='center';x.fillStyle='#000b';x.fillRect(10,48,340,22);x.fillStyle='#ffd966';x.font='12px sans-serif';x.fillText(t,180,59)}
  if(st>1){x.textAlign='center';for(let i=0;i<5;i++){x.fillStyle='#000a';x.fillRect(8+i*40,598,36,36);if(P.it[i])tx(IE[P.it[i]],26+i*40,616,22)}
   for(let j=0;j<2;j++){x.fillStyle=P.c==j?'#7a3a1a':'#000a';x.fillRect(208+j*42,598,36,36);const w=P.wp[j];if(w){tx(WD[w.k].e,226+j*42,613,20);x.fillStyle='#fff';x.font='9px sans-serif';x.fillText(w.a>999?'∞':w.a,226+j*42,629)}}
   if(P.wp.some(v=>v)){x.fillStyle=atk!==false?'#c9482c':'#c9482ca0';x.beginPath();x.arc(328,585,30,0,7);x.fill();tx('⚔️',328,585,26)}}}
